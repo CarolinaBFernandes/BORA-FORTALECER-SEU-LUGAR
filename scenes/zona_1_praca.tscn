@@ -12,17 +12,20 @@
 [ext_resource type="Texture2D" uid="uid://doxpwul03d35h" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_vegetation.png" id="7_wq40t"]
 [ext_resource type="Texture2D" uid="uid://bvguqbjv3x8rc" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_tilemap_all.png" id="8_omusq"]
 [ext_resource type="Texture2D" uid="uid://2kd5ftditwxw" path="res://assets/medieval assets/Environment/Cartoon_Medieval_Armory_Level_Set_Environment - Bench.png" id="8_uogrm"]
+[ext_resource type="Script" uid="uid://dk1qns2ap3l6h" path="res://scenes/mochila.gd" id="9_3sgd8"]
 [ext_resource type="Texture2D" uid="uid://bhvy025i0sodu" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/Backpack-Grey.png" id="10_4ph4r"]
-[ext_resource type="PackedScene" uid="uid://bwb5m4o2hk0qb" path="res://scenes/coletavel.tscn" id="12_0kiig"]
+[ext_resource type="Texture2D" uid="uid://bnewvwn4u6hm1" path="res://assets/AssetsGem/PizzariaPlacaAssetC.png" id="11_4xvuy"]
 [ext_resource type="PackedScene" uid="uid://g28trb0cemee" path="res://scenes/npc.tscn" id="12_du4es"]
 [ext_resource type="Texture2D" uid="uid://bt8pw8vyqvrqp" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/Soccer Ball.png" id="15_cutph"]
 [ext_resource type="PackedScene" uid="uid://bo4g27m4wc834" path="res://scenes/obstaculo_movel.tscn" id="16_kdskt"]
 [ext_resource type="Script" uid="uid://nk3822mf0qso" path="res://scenes/obstaculo_movel.gd" id="17_du4es"]
 [ext_resource type="Script" uid="uid://b8o5quknorki2" path="res://scenes/aviao_papel.gd" id="18_0kiig"]
 [ext_resource type="Texture2D" uid="uid://daxltr516ogdq" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/PaperAirplane.png" id="19_wq40t"]
-[ext_resource type="FontFile" uid="uid://djry7md7dtvog" path="res://assets/8-bit-hud.ttf" id="21_upxwv"]
-[ext_resource type="Script" uid="uid://bbx8jwynbeaht" path="res://scenes/interface_popup.gd" id="22_4xvuy"]
-[ext_resource type="Shader" uid="uid://c3tju7hcpxyux" path="res://scenes/zona_1_praca.gdshader" id="23_w4oms"]
+[ext_resource type="Texture2D" uid="uid://cyphd7mup31sf" path="res://assets/AssetsGem/miranteEDIT.png" id="22_f5cg1"]
+[ext_resource type="Texture2D" uid="uid://2pu4e8tbidr1" path="res://assets/AssetsGem/placamirante.png" id="23_nmfjr"]
+[ext_resource type="Texture2D" uid="uid://cehei80bco85w" path="res://assets/AssetsGem/cachorroquenteplaca_sem_fundo.png" id="24_0ngst"]
+[ext_resource type="Texture2D" uid="uid://bikpxeytppwmc" path="res://assets/characters/MinifolksVillagers/Outline/MiniOldWoman.png" id="25_nmfjr"]
+[ext_resource type="PackedScene" uid="uid://dfsvfiadaa43a" path="res://dupla_conversa.tscn" id="26_0ngst"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
 texture = ExtResource("1_jbdmw")
@@ -2907,6 +2910,12 @@ texture = ExtResource("6_3sgd8")
 [sub_resource type="TileSet" id="TileSet_bx8n8"]
 sources/0 = SubResource("TileSetAtlasSource_4ph4r")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
+size = Vector2(9, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(117.59068, 20)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_b80o4"]
 radius = 3.9253845
 
@@ -2923,7 +2932,7 @@ size = Vector2(2042.7883, 20)
 size = Vector2(16.570465, 3.4925003)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ft2n7"]
-size = Vector2(96.07126, 3.668785)
+size = Vector2(124.425064, 3.668785)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nksb8"]
 size = Vector2(1.1937561, 77.54128)
@@ -2940,27 +2949,47 @@ size = Vector2(14.019211, 2.8467236)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_isu2l"]
 size = Vector2(125.990906, 4.8655853)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0okwp"]
+size = Vector2(15.258942, 4.0146217)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_bx8n8"]
 radius = 3.3736587
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2py4y"]
-shader = ExtResource("23_w4oms")
-shader_parameter/intensidade = 2.0
-shader_parameter/nevoa = 0.3
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ngst"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2py4y"]
-bg_color = Color(0.09019608, 0.15686275, 0.23921569, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.9607843, 0.84313726, 0.43137255, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_56lgb"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xvuy"]
-content_margin_left = 2.0
-content_margin_top = 0.0
-content_margin_right = 2.0
-content_margin_bottom = 0.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwyk5"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdthk"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_in0jd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ngst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56lgb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwyk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdthk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [node name="Main" type="Node2D" unique_id=1618556524]
 
@@ -2997,7 +3026,6 @@ y_sort_origin = 8
 
 [node name="TileMapLayer_Casas" type="TileMapLayer" parent="." unique_id=1114899346]
 position = Vector2(0, 1)
-tile_map_data = PackedByteArray("AADp//j/AAAYABQAAADq//j/AAAZABQAAADq//n/AAAZABUAAADq//r/AAAZABYAAADq//v/AAAZABcAAADq//z/AAAZABgAAADq//3/AAAZABkAAADr//j/AAAaABQAAADs//j/AAAbABQAAADs//n/AAAbABUAAADs//r/AAAbABYAAADs//v/AAAbABcAAADs//z/AAAbABgAAADs//3/AAAbABkAAADt//j/AAAcABQAAADo//j/AAAXABQAAADn//f/AAAWABMAAADo//f/AAAXABMAAADp//f/AAAYABMAAADq//f/AAAZABMAAADr//f/AAAaABMAAADs//f/AAAbABMAAADt//f/AAAcABMAAADu//f/AAAdABMAAAA=")
 tile_set = SubResource("TileSet_ev2hp")
 
 [node name="TileMapLayer_Nuvens2" type="TileMapLayer" parent="." unique_id=1926127237]
@@ -3006,26 +3034,13 @@ tile_set = SubResource("TileSet_t75jr")
 
 [node name="TileMapLayer_Arvores2" type="TileMapLayer" parent="." unique_id=1026219954]
 position = Vector2(0, -31)
-tile_map_data = PackedByteArray("AAD5//3/AAAGAAoAAAD0//f/AAABAAIAAAD0//j/AAABAAMAAAD1//f/AAACAAIAAAD1//j/AAACAAMAAAD1//n/AAACAAQAAAD2//f/AAADAAIAAAD2//j/AAADAAMAAAD2//n/AAADAAQAAAD3//f/AAAEAAIAAAD3//j/AAAEAAMAAAD3//n/AAAEAAQAAAD3//z/AAAEAAcAAAD3//3/AAAEAAgAAAD3////AAAEAAoAAAD4//f/AAAFAAIAAAD4//j/AAAFAAMAAAD4//n/AAAFAAQAAAD4//r/AAAFAAUAAAD4//v/AAAFAAYAAAD4//z/AAAFAAcAAAD4//3/AAAFAAgAAAD4//7/AAAFAAkAAAD4////AAAFAAoAAAD5//f/AAAGAAIAAAD5//j/AAAGAAMAAAD5//n/AAAGAAQAAAD5////AAAGAAoAAAD6//f/AAAHAAIAAAD6//j/AAAHAAMAAAD6//n/AAAHAAQAAAD7//f/AAAIAAIAAAD7//j/AAAIAAMAAAD7//n/AAAIAAQAAAD8//f/AAAJAAIAAAD8//j/AAAJAAMAAAD0//b/AAABAAEAAAD1//b/AAACAAEAAAD2//b/AAADAAEAAAD3//b/AAAEAAEAAAD4//b/AAAFAAEAAAD5//b/AAAGAAEAAAD6//b/AAAHAAEAAAD7//b/AAAIAAEAAAD8//b/AAAJAAEAAAD0//X/AAAJAAIAADD0//T/AAAJAAMAADD1//X/AAAIAAIAADD1//T/AAAIAAMAADD1//P/AAAIAAQAADD2//X/AAAHAAIAADD2//T/AAAHAAMAADD2//P/AAAHAAQAADD3//X/AAAGAAIAADD3//T/AAAGAAMAADD3//P/AAAGAAQAADD4//X/AAAFAAIAADD4//T/AAAFAAMAADD4//P/AAAFAAQAADD5//X/AAAEAAIAADD5//T/AAAEAAMAADD5//P/AAAEAAQAADD6//X/AAADAAIAADD6//T/AAADAAMAADD6//P/AAADAAQAADD7//X/AAACAAIAADD7//T/AAACAAMAADD7//P/AAACAAQAADD8//X/AAABAAIAADD8//T/AAABAAMAADA=")
+tile_map_data = PackedByteArray("AAD5//3/AAAGAAoAAAD0//f/AAABAAIAAAD0//j/AAABAAMAAAD1//f/AAACAAIAAAD1//j/AAACAAMAAAD1//n/AAACAAQAAAD2//f/AAADAAIAAAD2//j/AAADAAMAAAD2//n/AAADAAQAAAD3//f/AAAEAAIAAAD3//j/AAAEAAMAAAD3//n/AAAEAAQAAAD3//z/AAAEAAcAAAD3//3/AAAEAAgAAAD3////AAAEAAoAAAD4//f/AAAFAAIAAAD4//j/AAAFAAMAAAD4//n/AAAFAAQAAAD4//r/AAAFAAUAAAD4//v/AAAFAAYAAAD4//z/AAAFAAcAAAD4//3/AAAFAAgAAAD4//7/AAAFAAkAAAD4////AAAFAAoAAAD5//f/AAAGAAIAAAD5//j/AAAGAAMAAAD5//n/AAAGAAQAAAD5////AAAGAAoAAAD6//f/AAAHAAIAAAD6//j/AAAHAAMAAAD6//n/AAAHAAQAAAD7//f/AAAIAAIAAAD7//j/AAAIAAMAAAD7//n/AAAIAAQAAAD8//f/AAAJAAIAAAD8//j/AAAJAAMAAAD0//b/AAABAAEAAAD1//b/AAACAAEAAAD2//b/AAADAAEAAAD3//b/AAAEAAEAAAD4//b/AAAFAAEAAAD5//b/AAAGAAEAAAD6//b/AAAHAAEAAAD7//b/AAAIAAEAAAD8//b/AAAJAAEAAAD0//X/AAAJAAIAADD0//T/AAAJAAMAADD1//X/AAAIAAIAADD1//T/AAAIAAMAADD1//P/AAAIAAQAADD2//X/AAAHAAIAADD2//T/AAAHAAMAADD2//P/AAAHAAQAADD3//X/AAAGAAIAADD3//T/AAAGAAMAADD3//P/AAAGAAQAADD4//X/AAAFAAIAADD4//T/AAAFAAMAADD4//P/AAAFAAQAADD5//X/AAAEAAIAADD5//T/AAAEAAMAADD5//P/AAAEAAQAADD6//X/AAADAAIAADD6//T/AAADAAMAADD6//P/AAADAAQAADD7//X/AAACAAIAADD7//T/AAACAAMAADD7//P/AAACAAQAADD8//X/AAABAAIAADD8//T/AAABAAMAADABAP//AAAEAAoAAAACAP//AAAFAAoAAAADAP//AAAGAAoAAAACAPz/AAAFAAcAAAACAP3/AAAFAAgAAAACAP7/AAAFAAkAAAABAPv/AAAEAAQAAAACAPv/AAAFAAQAAAADAPv/AAAGAAQAAAAAAPv/AAACAAQAAAAEAPv/AAAIAAQAAAAAAPj/AAAIAAQAADAEAPj/AAAIAAQAAGAAAPr/AAABAAIAAAAAAPn/AAABAAIAAAAEAPr/AAAJAAIAAAAEAPn/AAAJAAIAAAABAPj/AAAFAAQAADACAPj/AAAFAAQAADADAPj/AAAFAAQAADABAPr/AAAFAAMAAAADAPr/AAAHAAMAAAACAPr/AAAEAAIAAAACAPn/AAADAAMAADABAPn/AAAFAAEAAAADAPn/AAAFAAEAAAADAP3/AAAGAAcAAAABAP3/AAAEAAgAAAA=")
 tile_set = SubResource("TileSet_boxnn")
 
 [node name="TileMapLayer_Hospital" type="TileMapLayer" parent="." unique_id=201194814]
 position = Vector2(-4, -11)
 scale = Vector2(0.6, 0.6)
-tile_map_data = PackedByteArray("AAACAPn/AAABAAEAAAACAPr/AAABAAIAAAACAPv/AAABAAMAAAACAPz/AAABAAQAAAACAP3/AAABAAUAAAADAPn/AAACAAEAAAADAPr/AAACAAIAAAADAPv/AAACAAMAAAADAPz/AAACAAQAAAADAP3/AAACAAUAAAAEAPn/AAADAAEAAAAEAPr/AAADAAIAAAAEAPv/AAADAAMAAAAEAPz/AAADAAQAAAAEAP3/AAADAAUAAAAFAPn/AAAEAAEAAAAFAPr/AAAEAAIAAAAFAPv/AAAEAAMAAAAFAPz/AAAEAAQAAAAFAP3/AAAEAAUAAAAGAPn/AAAFAAEAAAAGAPr/AAAFAAIAAAAGAPv/AAAFAAMAAAAGAPz/AAAFAAQAAAAGAP3/AAAFAAUAAAAHAPn/AAAGAAEAAAAHAPr/AAAGAAIAAAAHAPv/AAAGAAMAAAAHAPz/AAAGAAQAAAAHAP3/AAAGAAUAAAAIAPn/AAAHAAEAAAAIAPr/AAAHAAIAAAAIAPv/AAAHAAMAAAAIAPz/AAAHAAQAAAAIAP3/AAAHAAUAAAAJAPn/AAAIAAEAAAAJAPr/AAAIAAIAAAAJAPv/AAAIAAMAAAAJAPz/AAAIAAQAAAAJAP3/AAAIAAUAAAAKAPn/AAAJAAEAAAAKAPr/AAAJAAIAAAAKAPv/AAAJAAMAAAAKAPz/AAAJAAQAAAAKAP3/AAAJAAUAAAALAPn/AAAKAAEAAAALAPr/AAAKAAIAAAALAPv/AAAKAAMAAAALAPz/AAAKAAQAAAALAP3/AAAKAAUAAAAMAPn/AAALAAEAAAAMAPr/AAALAAIAAAAMAPv/AAALAAMAAAAMAPz/AAALAAQAAAAMAP3/AAALAAUAAAANAPn/AAAMAAEAAAANAPr/AAAMAAIAAAANAPv/AAAMAAMAAAANAPz/AAAMAAQAAAANAP3/AAAMAAUAAAAOAPn/AAANAAEAAAAOAPr/AAANAAIAAAAOAPv/AAANAAMAAAAOAPz/AAANAAQAAAAOAP3/AAANAAUAAAACAPj/AAADAAgAAAADAPj/AAADAAgAAAAEAPj/AAADAAgAAAAGAPj/AAADAAgAAAAFAPj/AAADAAgAAAAHAPj/AAADAAgAAAAIAPj/AAADAAgAAAAJAPj/AAADAAgAAAAKAPj/AAADAAgAAAALAPj/AAADAAgAAAAMAPj/AAADAAgAAAANAPj/AAADAAgAAAAOAPj/AAAHAAgAAAACAPf/AAADAAgAAAADAPf/AAAPABAAAAADAPb/AAAPAA8AAAACAPb/AAADAAgAAAAEAPf/AAAQABAAAAAEAPb/AAAQAA8AAAAFAPf/AAADAAgAAAAFAPb/AAADAAgAAAAGAPb/AAADAAgAAAAGAPf/AAADAAgAAAAHAPf/AAAKAA8AAAAHAPb/AAAKAA4AAAAIAPb/AAALAA4AAAAIAPf/AAALAA8AAAAJAPf/AAAMAA8AAAAJAPb/AAAMAA4AAAAKAPb/AAADAAgAAAAKAPf/AAADAAgAAAALAPf/AAADAAgAAAALAPb/AAADAAgAAAAMAPb/AAAPAA8AAAAMAPf/AAAPABAAAAANAPf/AAAQABAAAAANAPb/AAAQAA8AAAAOAPf/AAAHAAgAAAAOAPb/AAAHAAgAAAACAPX/AAAGAAcAAAADAPX/AAAGAAcAAAAEAPX/AAAGAAcAAAAFAPX/AAAGAAcAAAAGAPX/AAAGAAcAAAAHAPX/AAAGAAcAAAAIAPX/AAAGAAcAAAAJAPX/AAAGAAcAAAAKAPX/AAAGAAcAAAALAPX/AAAGAAcAAAAMAPX/AAAGAAcAAAANAPX/AAAGAAcAAAAOAPX/AAAHAAcAAAA=")
 tile_set = SubResource("TileSet_bx8n8")
-
-[node name="Letreiro" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=736747884]
-position = Vector2(136.1264, -185.24535)
-texture = ExtResource("6_3sgd8")
-region_enabled = true
-region_rect = Rect2(35.1689, 295, 170.8311, 18)
-
-[node name="Ambulancia" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=165203106]
-position = Vector2(346.66666, -61.666664)
-texture = ExtResource("6_3sgd8")
-region_enabled = true
-region_rect = Rect2(16, 324, 160, 60)
 
 [node name="Carrinho_Cachorro_Quente" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=655338525]
 position = Vector2(-425.34418, -67.00556)
@@ -3035,7 +3050,7 @@ region_enabled = true
 region_rect = Rect2(20, 112, 83, 64)
 
 [node name="Fonte" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=357597479]
-position = Vector2(-258.89975, -68.54326)
+position = Vector2(380.83725, -69.39851)
 texture = ExtResource("7_3sgd8")
 
 [node name="Porta" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=1191697851]
@@ -3108,11 +3123,38 @@ texture = ExtResource("2_8k7cf")
 region_enabled = true
 region_rect = Rect2(480, 16, 16, 8)
 
+[node name="Sprite2D4" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=2035353799]
+position = Vector2(-665.3707, -168.75305)
+scale = Vector2(1.7524529, 1)
+texture = ExtResource("2_8k7cf")
+region_enabled = true
+region_rect = Rect2(480, 16, 16, 8)
+
 [node name="Sprite2D2" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=283937435]
 position = Vector2(-366.68338, -146.66391)
 texture = ExtResource("2_8k7cf")
 region_enabled = true
 region_rect = Rect2(480, 16, 16, 8)
+
+[node name="PizzariaPlacaAssetC" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=2026049348]
+position = Vector2(961.169, -217.74493)
+scale = Vector2(0.025604142, 0.02474454)
+texture = ExtResource("11_4xvuy")
+
+[node name="MiranteEdit" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=326660572]
+position = Vector2(-550.26184, -142.65738)
+scale = Vector2(0.19177747, 0.19727035)
+texture = ExtResource("22_f5cg1")
+
+[node name="Placamirante" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=1636487441]
+position = Vector2(-533.9273, -170.32419)
+scale = Vector2(0.059576392, 0.07919858)
+texture = ExtResource("23_nmfjr")
+
+[node name="CachorroquenteplacaSemFundo" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=12740136]
+position = Vector2(-417.95135, -120.86162)
+scale = Vector2(0.040199593, 0.04146354)
+texture = ExtResource("24_0ngst")
 
 [node name="FimDoMapa" type="Marker2D" parent="." unique_id=1030341635]
 position = Vector2(913, -68)
@@ -3125,15 +3167,33 @@ scale = Vector2(0.14062499, 0.091796875)
 texture = ExtResource("8_uogrm")
 
 [node name="Banco1" type="Sprite2D" parent="Banco" unique_id=1073580237]
-position = Vector2(-991.1422, 0.30542946)
+position = Vector2(1365.4393, 0.28120232)
 scale = Vector2(0.9775927, 0.9520635)
 texture = ExtResource("8_uogrm")
 
-[node name="Mochila" parent="." unique_id=935280047 instance=ExtResource("12_0kiig")]
-position = Vector2(-8, -8)
+[node name="Banco2" type="Sprite2D" parent="Banco" unique_id=150542536]
+position = Vector2(2879.826, 11.46139)
+scale = Vector2(0.9775927, 0.9520635)
+texture = ExtResource("8_uogrm")
 
-[node name="Sprite2D" parent="Mochila" index="0" unique_id=653213705]
+[node name="Mochila" type="Area2D" parent="." unique_id=57942244]
+position = Vector2(-8, -8)
+script = ExtResource("9_3sgd8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mochila" unique_id=616478700]
+position = Vector2(-64.55475, -31.306568)
+scale = Vector2(0.28125, 0.25)
 texture = ExtResource("10_4ph4r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mochila" unique_id=1801393738]
+position = Vector2(-65.01463, -31.029194)
+shape = SubResource("RectangleShape2D_bx8n8")
+
+[node name="AreaBrilho" type="Area2D" parent="Mochila" unique_id=1306142895]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mochila/AreaBrilho" unique_id=1717015556]
+position = Vector2(-69.81936, -30.82143)
+shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="Poste1" type="Sprite2D" parent="." unique_id=826203324]
 visible = false
@@ -3141,20 +3201,6 @@ position = Vector2(-31, -70)
 texture = ExtResource("1_jbdmw")
 region_enabled = true
 region_rect = Rect2(10, 16, 28, 80)
-
-[node name="Poste2" type="Sprite2D" parent="." unique_id=1286992022]
-position = Vector2(-117.58115, -105)
-texture = ExtResource("1_jbdmw")
-centered = false
-region_enabled = true
-region_rect = Rect2(83, 22, 10.515, 74.082)
-
-[node name="Poste3" type="Sprite2D" parent="Poste2" unique_id=216499433]
-position = Vector2(-33, -12)
-texture = ExtResource("1_jbdmw")
-centered = false
-region_enabled = true
-region_rect = Rect2(50, 22, 76.33193, 13.799545)
 
 [node name="Poste5" type="Sprite2D" parent="." unique_id=1833959566]
 position = Vector2(-480.53784, -105)
@@ -3201,11 +3247,11 @@ region_rect = Rect2(50, 22, 76.33193, 13.799545)
 [node name="NPC_praca" parent="." unique_id=1357461997 instance=ExtResource("12_du4es")]
 
 [node name="Player" parent="." unique_id=1242715408 instance=ExtResource("5_jbdmw")]
-position = Vector2(-438.16205, -47.973602)
+position = Vector2(-436.35004, -46.04805)
 
 [node name="ObstaculoMovel" parent="." unique_id=1171508983 instance=ExtResource("16_kdskt")]
 z_index = 10
-position = Vector2(-339.779, -130.94505)
+position = Vector2(73.132164, -35.3369)
 script = ExtResource("17_du4es")
 textura_item = ExtResource("15_cutph")
 girar_sprite = true
@@ -3240,7 +3286,8 @@ shape = SubResource("RectangleShape2D_3nbp6")
 one_way_collision = true
 
 [node name="Chao_da_Bola" type="CollisionShape2D" parent="Plataformas_Parkour" unique_id=1867541265]
-position = Vector2(-335.98596, -125.42497)
+z_index = 1
+position = Vector2(-325.83167, -143.69873)
 shape = SubResource("RectangleShape2D_ft2n7")
 one_way_collision = true
 
@@ -3273,8 +3320,13 @@ position = Vector2(575.93787, -122.94392)
 shape = SubResource("RectangleShape2D_isu2l")
 one_way_collision = true
 
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Plataformas_Parkour" unique_id=2088201890]
+position = Vector2(-403.4925, -112.487526)
+shape = SubResource("RectangleShape2D_0okwp")
+one_way_collision = true
+
 [node name="AviaoPapel" type="Area2D" parent="." unique_id=1718984145]
-position = Vector2(21.043457, 5.0360413)
+position = Vector2(5.809387, 3.0773773)
 script = ExtResource("18_0kiig")
 metadata/_edit_group_ = true
 
@@ -3287,72 +3339,19 @@ texture = ExtResource("19_wq40t")
 position = Vector2(533.31915, -139.5104)
 shape = SubResource("CircleShape2D_bx8n8")
 
-[node name="Label" type="Label" parent="." unique_id=1923632871]
-visible = false
-offset_left = -391.0
-offset_top = -74.0
-offset_right = -264.0
-offset_bottom = -51.0
-theme_override_fonts/font = ExtResource("21_upxwv")
-theme_override_font_sizes/font_size = 8
-text = "SEU OBJETIVO"
-metadata/_edit_use_anchors_ = true
+[node name="NPC_praca2" parent="." unique_id=295448269 instance=ExtResource("12_du4es")]
+position = Vector2(-767.3636, -115.41879)
+fala_npc = "Bom dia, Gracinha. Quanto tempo! Deixa eu te contar... A pracinha da cidade é um local onde as pessoas costumam ter conversas informais, cuidado para você nao acreditar em tudo que ouve."
 
-[node name="InterfacePopup" type="CanvasLayer" parent="." unique_id=1473583411]
-script = ExtResource("22_4xvuy")
+[node name="AnimatedSprite2D" parent="NPC_praca2" index="0" unique_id=1636965722]
+sprite_frames = SubResource("SpriteFrames_in0jd")
+frame_progress = 0.0
 
-[node name="FundoDesfocado" type="ColorRect" parent="InterfacePopup" unique_id=1386004664]
-material = SubResource("ShaderMaterial_2py4y")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="DuplaConversa" parent="." unique_id=382962714 instance=ExtResource("26_0ngst")]
+position = Vector2(242.78021, -45.579865)
 
-[node name="JanelaObjetivo" type="Panel" parent="InterfacePopup" unique_id=612531747]
-offset_left = 40.0
-offset_top = 35.0
-offset_right = 280.0
-offset_bottom = 145.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_2py4y")
+[connection signal="body_entered" from="Mochila" to="Mochila" method="_on_body_entered"]
+[connection signal="body_exited" from="Mochila" to="Mochila" method="_on_body_exited"]
 
-[node name="TituloPopup" type="Label" parent="InterfacePopup/JanelaObjetivo" unique_id=1507965859]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 8.0
-offset_right = 230.0
-offset_bottom = 26.0
-theme_override_colors/font_color = Color(0.9607843, 0.84313726, 0.43137255, 1)
-theme_override_fonts/font = ExtResource("21_upxwv")
-theme_override_font_sizes/font_size = 7
-text = "SEU OBJETIVO"
-horizontal_alignment = 1
-
-[node name="DescricaoPopup" type="Label" parent="InterfacePopup/JanelaObjetivo" unique_id=47265246]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 27.0
-offset_right = 228.0
-offset_bottom = 110.0
-theme_override_fonts/font = ExtResource("21_upxwv")
-theme_override_font_sizes/font_size = 6
-text = "Colete itens e converse com os moradores! Tome cuidado com as fake news falsas que circulam pela cidade."
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="BotaoOK" type="Button" parent="InterfacePopup/JanelaObjetivo" unique_id=30585034]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 85.0
-offset_right = 130.0
-offset_bottom = 105.0
-theme_override_constants/h_separation = 2
-theme_override_fonts/font = ExtResource("21_upxwv")
-theme_override_font_sizes/font_size = 7
-theme_override_styles/normal = SubResource("StyleBoxFlat_4xvuy")
-text = "ok"
-
-[connection signal="pressed" from="InterfacePopup/JanelaObjetivo/BotaoOK" to="InterfacePopup" method="_on_botao_ok_pressed"]
-
-[editable path="Mochila"]
 [editable path="ObstaculoMovel"]
+[editable path="NPC_praca2"]
