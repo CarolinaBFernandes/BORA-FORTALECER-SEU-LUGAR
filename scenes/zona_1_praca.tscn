@@ -26,6 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://cehei80bco85w" path="res://assets/AssetsGem/cachorroquenteplaca_sem_fundo.png" id="24_0ngst"]
 [ext_resource type="Texture2D" uid="uid://bikpxeytppwmc" path="res://assets/characters/MinifolksVillagers/Outline/MiniOldWoman.png" id="25_nmfjr"]
 [ext_resource type="PackedScene" uid="uid://dfsvfiadaa43a" path="res://dupla_conversa.tscn" id="26_0ngst"]
+[ext_resource type="Script" uid="uid://bbx8jwynbeaht" path="res://scenes/interface_popup.gd" id="27_vdthk"]
+[ext_resource type="Shader" uid="uid://c3tju7hcpxyux" path="res://scenes/zona_1_praca.gdshader" id="28_in0jd"]
+[ext_resource type="FontFile" uid="uid://djry7md7dtvog" path="res://assets/8-bit-hud.ttf" id="29_e4mws"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
 texture = ExtResource("1_jbdmw")
@@ -2991,6 +2994,25 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ls2dq"]
+shader = ExtResource("28_in0jd")
+shader_parameter/intensidade = 2.0
+shader_parameter/nevoa = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lapuh"]
+bg_color = Color(0.09019608, 0.15686275, 0.23921569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9607843, 0.84313726, 0.43137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ln1cn"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+
 [node name="Main" type="Node2D" unique_id=1618556524]
 
 [node name="World" type="Node2D" parent="." unique_id=923930091]
@@ -3350,8 +3372,64 @@ frame_progress = 0.0
 [node name="DuplaConversa" parent="." unique_id=382962714 instance=ExtResource("26_0ngst")]
 position = Vector2(242.78021, -45.579865)
 
+[node name="InterfacePopup" type="CanvasLayer" parent="." unique_id=1722075731]
+script = ExtResource("27_vdthk")
+
+[node name="FundoDesfocado" type="ColorRect" parent="InterfacePopup" unique_id=365371616]
+material = SubResource("ShaderMaterial_ls2dq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="JanelaObjetivo" type="Panel" parent="InterfacePopup" unique_id=1913332143]
+offset_left = 40.0
+offset_top = 35.0
+offset_right = 280.0
+offset_bottom = 145.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lapuh")
+
+[node name="TituloPopup" type="Label" parent="InterfacePopup/JanelaObjetivo" unique_id=513290994]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 230.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.9607843, 0.84313726, 0.43137255, 1)
+theme_override_fonts/font = ExtResource("29_e4mws")
+theme_override_font_sizes/font_size = 7
+text = "SEU OBJETIVO"
+horizontal_alignment = 1
+
+[node name="DescricaoPopup" type="Label" parent="InterfacePopup/JanelaObjetivo" unique_id=1177031747]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 27.0
+offset_right = 228.0
+offset_bottom = 110.0
+theme_override_fonts/font = ExtResource("29_e4mws")
+theme_override_font_sizes/font_size = 6
+text = "Colete itens e converse com os moradores! Tome cuidado com as fake news falsas que circulam pela cidade."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BotaoOK" type="Button" parent="InterfacePopup/JanelaObjetivo" unique_id=1471413057]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 85.0
+offset_right = 130.0
+offset_bottom = 105.0
+theme_override_constants/h_separation = 2
+theme_override_fonts/font = ExtResource("29_e4mws")
+theme_override_font_sizes/font_size = 7
+theme_override_styles/normal = SubResource("StyleBoxFlat_ln1cn")
+text = "ok"
+
 [connection signal="body_entered" from="Mochila" to="Mochila" method="_on_body_entered"]
 [connection signal="body_exited" from="Mochila" to="Mochila" method="_on_body_exited"]
+[connection signal="pressed" from="InterfacePopup/JanelaObjetivo/BotaoOK" to="InterfacePopup" method="_on_botao_ok_pressed"]
 
 [editable path="ObstaculoMovel"]
 [editable path="NPC_praca2"]
