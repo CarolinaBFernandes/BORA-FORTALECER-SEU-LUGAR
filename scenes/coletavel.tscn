@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bwb5m4o2hk0qb"]
+
+[ext_resource type="Script" uid="uid://dk1qns2ap3l6h" path="res://scenes/mochila.gd" id="1_tyxgu"]
+[ext_resource type="Texture2D" uid="uid://cjl3ny0or87co" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/PaperFolded.png" id="2_vcjg8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
+size = Vector2(9, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(117.59068, 20)
+
+[node name="Mochila" type="Area2D" unique_id=935280047]
+script = ExtResource("1_tyxgu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=653213705]
+position = Vector2(-64.55475, -31.306568)
+scale = Vector2(0.28125, 0.25)
+texture = ExtResource("2_vcjg8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2048452692]
+position = Vector2(-65.01463, -31.029194)
+shape = SubResource("RectangleShape2D_bx8n8")
+
+[node name="AreaBrilho" type="Area2D" parent="." unique_id=1993816870]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaBrilho" unique_id=1232421287]
+position = Vector2(-69.81936, -30.82143)
+shape = SubResource("RectangleShape2D_5h11f")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

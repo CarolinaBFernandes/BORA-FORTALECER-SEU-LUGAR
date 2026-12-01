@@ -12,14 +12,17 @@
 [ext_resource type="Texture2D" uid="uid://doxpwul03d35h" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_vegetation.png" id="7_wq40t"]
 [ext_resource type="Texture2D" uid="uid://bvguqbjv3x8rc" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_tilemap_all.png" id="8_omusq"]
 [ext_resource type="Texture2D" uid="uid://2kd5ftditwxw" path="res://assets/medieval assets/Environment/Cartoon_Medieval_Armory_Level_Set_Environment - Bench.png" id="8_uogrm"]
-[ext_resource type="Script" uid="uid://dk1qns2ap3l6h" path="res://scenes/mochila.gd" id="9_3sgd8"]
 [ext_resource type="Texture2D" uid="uid://bhvy025i0sodu" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/Backpack-Grey.png" id="10_4ph4r"]
+[ext_resource type="PackedScene" uid="uid://bwb5m4o2hk0qb" path="res://scenes/coletavel.tscn" id="12_0kiig"]
 [ext_resource type="PackedScene" uid="uid://g28trb0cemee" path="res://scenes/npc.tscn" id="12_du4es"]
 [ext_resource type="Texture2D" uid="uid://bt8pw8vyqvrqp" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/Soccer Ball.png" id="15_cutph"]
 [ext_resource type="PackedScene" uid="uid://bo4g27m4wc834" path="res://scenes/obstaculo_movel.tscn" id="16_kdskt"]
 [ext_resource type="Script" uid="uid://nk3822mf0qso" path="res://scenes/obstaculo_movel.gd" id="17_du4es"]
 [ext_resource type="Script" uid="uid://b8o5quknorki2" path="res://scenes/aviao_papel.gd" id="18_0kiig"]
 [ext_resource type="Texture2D" uid="uid://daxltr516ogdq" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/PaperAirplane.png" id="19_wq40t"]
+[ext_resource type="FontFile" uid="uid://djry7md7dtvog" path="res://assets/8-bit-hud.ttf" id="21_upxwv"]
+[ext_resource type="Script" uid="uid://bbx8jwynbeaht" path="res://scenes/interface_popup.gd" id="22_4xvuy"]
+[ext_resource type="Shader" uid="uid://c3tju7hcpxyux" path="res://scenes/zona_1_praca.gdshader" id="23_w4oms"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
 texture = ExtResource("1_jbdmw")
@@ -2904,12 +2907,6 @@ texture = ExtResource("6_3sgd8")
 [sub_resource type="TileSet" id="TileSet_bx8n8"]
 sources/0 = SubResource("TileSetAtlasSource_4ph4r")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
-size = Vector2(9, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
-size = Vector2(117.59068, 20)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_b80o4"]
 radius = 3.9253845
 
@@ -2945,6 +2942,25 @@ size = Vector2(125.990906, 4.8655853)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bx8n8"]
 radius = 3.3736587
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2py4y"]
+shader = ExtResource("23_w4oms")
+shader_parameter/intensidade = 2.0
+shader_parameter/nevoa = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2py4y"]
+bg_color = Color(0.09019608, 0.15686275, 0.23921569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9607843, 0.84313726, 0.43137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xvuy"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
 
 [node name="Main" type="Node2D" unique_id=1618556524]
 
@@ -3113,24 +3129,11 @@ position = Vector2(-991.1422, 0.30542946)
 scale = Vector2(0.9775927, 0.9520635)
 texture = ExtResource("8_uogrm")
 
-[node name="Mochila" type="Area2D" parent="." unique_id=57942244]
+[node name="Mochila" parent="." unique_id=935280047 instance=ExtResource("12_0kiig")]
 position = Vector2(-8, -8)
-script = ExtResource("9_3sgd8")
 
-[node name="Sprite2D" type="Sprite2D" parent="Mochila" unique_id=616478700]
-position = Vector2(-64.55475, -31.306568)
-scale = Vector2(0.28125, 0.25)
+[node name="Sprite2D" parent="Mochila" index="0" unique_id=653213705]
 texture = ExtResource("10_4ph4r")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mochila" unique_id=1801393738]
-position = Vector2(-65.01463, -31.029194)
-shape = SubResource("RectangleShape2D_bx8n8")
-
-[node name="AreaBrilho" type="Area2D" parent="Mochila" unique_id=1306142895]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mochila/AreaBrilho" unique_id=1717015556]
-position = Vector2(-69.81936, -30.82143)
-shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="Poste1" type="Sprite2D" parent="." unique_id=826203324]
 visible = false
@@ -3284,7 +3287,72 @@ texture = ExtResource("19_wq40t")
 position = Vector2(533.31915, -139.5104)
 shape = SubResource("CircleShape2D_bx8n8")
 
-[connection signal="body_entered" from="Mochila" to="Mochila" method="_on_body_entered"]
-[connection signal="body_exited" from="Mochila" to="Mochila" method="_on_body_exited"]
+[node name="Label" type="Label" parent="." unique_id=1923632871]
+visible = false
+offset_left = -391.0
+offset_top = -74.0
+offset_right = -264.0
+offset_bottom = -51.0
+theme_override_fonts/font = ExtResource("21_upxwv")
+theme_override_font_sizes/font_size = 8
+text = "SEU OBJETIVO"
+metadata/_edit_use_anchors_ = true
 
+[node name="InterfacePopup" type="CanvasLayer" parent="." unique_id=1473583411]
+script = ExtResource("22_4xvuy")
+
+[node name="FundoDesfocado" type="ColorRect" parent="InterfacePopup" unique_id=1386004664]
+material = SubResource("ShaderMaterial_2py4y")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JanelaObjetivo" type="Panel" parent="InterfacePopup" unique_id=612531747]
+offset_left = 40.0
+offset_top = 35.0
+offset_right = 280.0
+offset_bottom = 145.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2py4y")
+
+[node name="TituloPopup" type="Label" parent="InterfacePopup/JanelaObjetivo" unique_id=1507965859]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 230.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.9607843, 0.84313726, 0.43137255, 1)
+theme_override_fonts/font = ExtResource("21_upxwv")
+theme_override_font_sizes/font_size = 7
+text = "SEU OBJETIVO"
+horizontal_alignment = 1
+
+[node name="DescricaoPopup" type="Label" parent="InterfacePopup/JanelaObjetivo" unique_id=47265246]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 27.0
+offset_right = 228.0
+offset_bottom = 110.0
+theme_override_fonts/font = ExtResource("21_upxwv")
+theme_override_font_sizes/font_size = 6
+text = "Colete itens e converse com os moradores! Tome cuidado com as fake news falsas que circulam pela cidade."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BotaoOK" type="Button" parent="InterfacePopup/JanelaObjetivo" unique_id=30585034]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 85.0
+offset_right = 130.0
+offset_bottom = 105.0
+theme_override_constants/h_separation = 2
+theme_override_fonts/font = ExtResource("21_upxwv")
+theme_override_font_sizes/font_size = 7
+theme_override_styles/normal = SubResource("StyleBoxFlat_4xvuy")
+text = "ok"
+
+[connection signal="pressed" from="InterfacePopup/JanelaObjetivo/BotaoOK" to="InterfacePopup" method="_on_botao_ok_pressed"]
+
+[editable path="Mochila"]
 [editable path="ObstaculoMovel"]

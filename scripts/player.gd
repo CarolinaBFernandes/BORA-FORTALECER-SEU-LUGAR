@@ -1,9 +1,13 @@
+
 extends CharacterBody2D
 
 @export var speed: float = 80.0
-@export var jump_velocity: float = -210.0 # Força do pulo para cima (negativo sobe)
-@export var gravity: float = 520.0 # Gravidade puxando para baixo
+@export var jump_velocity: float = -210.0
+@export var gravity: float = 520.0
 @export var limite_esquerdo: float = -550.0
+
+# Controla quando o jogador pode se movimentar
+var controles_liberados: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var fim_do_mapa: Marker2D = get_node_or_null("../FimDoMapa")
@@ -11,11 +15,40 @@ extends CharacterBody2D
 
 
 func _physics_process(delta: float) -> void:
-	# GRAVIDADE REAL NO CORPO TODO
+
+	# ATUALIZAR SINAL WI-FI
+	if sinal_wifi != null:
+		var valor = GameManager.sinal_credibilidade
+
+		if valor < 12:
+			sinal_wifi.frame = 0
+		elif valor < 25:
+			sinal_wifi.frame = 1
+		elif valor < 37:
+			sinal_wifi.frame = 2
+		elif valor < 50:
+			sinal_wifi.frame = 3
+		elif valor < 62:
+			sinal_wifi.frame = 4
+		elif valor < 75:
+			sinal_wifi.frame = 5
+		elif valor < 87:
+			sinal_wifi.frame = 6
+		else:
+			sinal_wifi.frame = 7
+
+	# BLOQUEAR MOVIMENTO ENQUANTO A POP-UP ESTIVER ABERTA
+	if not controles_liberados:
+		velocity = Vector2.ZERO
+		sprite.play("idle")
+		move_and_slide()
+		return
+
+	# GRAVIDADE
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
-	# INICIAR PULO (SÓ QUANDO ESTIVER PISANDO NO CHÃO OU PLATAFORMA)
+	# PULO
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = jump_velocity
 
@@ -23,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	var direction = Input.get_axis("ui_left", "ui_right")
 	velocity.x = direction * speed
 
-	# MOVE O CORPO E A COLISÃO JUNTOS
+	# MOVIMENTAÇÃO
 	move_and_slide()
 
 	# LIMITES DO CENÁRIO
@@ -50,27 +83,6 @@ func _physics_process(delta: float) -> void:
 		sprite.play("walk")
 	else:
 		sprite.play("idle")
-
-	# ATUALIZAR SINAL DE WI-FI
-	if sinal_wifi != null:
-		var valor = GameManager.sinal_credibilidade
-
-		if valor < 12:
-			sinal_wifi.frame = 0
-		elif valor < 25:
-			sinal_wifi.frame = 1
-		elif valor < 37:
-			sinal_wifi.frame = 2
-		elif valor < 50:
-			sinal_wifi.frame = 3
-		elif valor < 62:
-			sinal_wifi.frame = 4
-		elif valor < 75:
-			sinal_wifi.frame = 5
-		elif valor < 87:
-			sinal_wifi.frame = 6
-		else:
-			sinal_wifi.frame = 7
 
 
 func _on_barril_portal_body_entered(body: Node2D) -> void:
