@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://buqdbqevtln4l" path="res://papellixo.gd" id="17_obj8j"]
 [ext_resource type="Texture2D" uid="uid://cvy5yo33m7i1w" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/Clipboard.png" id="18_jivnu"]
 [ext_resource type="Script" uid="uid://boi0ss5o2mquu" path="res://prancheta.gd" id="18_qvwmw"]
+[ext_resource type="PackedScene" uid="uid://bs1v1u0rbuop1" path="res://scenes/checkpoint.tscn" id="20_42c05"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
 texture = ExtResource("1_l15sq")
@@ -8868,7 +8869,7 @@ position = Vector2(331, 0)
 fala_npc = "testando também"
 
 [node name="PapelLixo" parent="." unique_id=935280047 instance=ExtResource("16_h7ikt")]
-position = Vector2(897, -4)
+position = Vector2(740, -4)
 script = ExtResource("17_obj8j")
 mensagem_noticia = "O descarte irregular de lixo prejudica o ambiente e a comunidade. +1 sinal"
 
@@ -8885,6 +8886,10 @@ girar_sprite = false
 
 [node name="Sprite2D" parent="prancheta" index="0" unique_id=653213705]
 texture = ExtResource("18_jivnu")
+
+[node name="Checkpoint" parent="." unique_id=80359461 instance=ExtResource("20_42c05")]
+position = Vector2(820, -62)
+proxima_fase = "uid://51dxtmqxsflx"
 
 [editable path="NPC_praca"]
 [editable path="PapelLixo"]

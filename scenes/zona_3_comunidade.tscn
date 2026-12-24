@@ -12264,70 +12264,70 @@ region_enabled = true
 region_rect = Rect2(32, 144, 16, 32)
 
 [node name="Arbusto" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=468448018]
-position = Vector2(282.5, -39.43125)
+position = Vector2(282.5, -40.681248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto10" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=1687459125]
-position = Vector2(258.75, -39.43125)
+position = Vector2(258.75, -40.681248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto2" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=157462611]
-position = Vector2(306.25003, -39.43125)
+position = Vector2(306.25006, -40.681248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto3" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=1336779456]
-position = Vector2(330, -39.43125)
+position = Vector2(330, -40.681248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto4" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=1779752222]
-position = Vector2(469.79996, -38.931248)
+position = Vector2(469.8, -40.181248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto5" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=153931628]
-position = Vector2(493.34995, -38.931248)
+position = Vector2(493.3499, -40.181248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto6" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=1637429472]
-position = Vector2(517.1, -38.931248)
+position = Vector2(517.1, -40.181248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto7" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=1264188727]
-position = Vector2(541.05, -38.931248)
+position = Vector2(541.05, -40.181248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto8" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=2009952835]
-position = Vector2(564.60004, -38.931248)
+position = Vector2(564.60004, -40.181248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true
 region_rect = Rect2(112, 136, 48, 40)
 
 [node name="Arbusto9" type="Sprite2D" parent="TileMapLayer_Cidade2" unique_id=1315566988]
-position = Vector2(588.35004, -38.931248)
+position = Vector2(588.35004, -40.181248)
 scale = Vector2(0.51249903, 0.4)
 texture = ExtResource("12_tcva5")
 region_enabled = true

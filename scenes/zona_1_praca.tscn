@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://bbx8jwynbeaht" path="res://scenes/interface_popup.gd" id="27_vdthk"]
 [ext_resource type="Shader" uid="uid://c3tju7hcpxyux" path="res://scenes/zona_1_praca.gdshader" id="28_in0jd"]
 [ext_resource type="FontFile" uid="uid://djry7md7dtvog" path="res://assets/8-bit-hud.ttf" id="29_e4mws"]
+[ext_resource type="PackedScene" uid="uid://bs1v1u0rbuop1" path="res://scenes/checkpoint.tscn" id="30_in0jd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
 texture = ExtResource("1_jbdmw")
@@ -3426,6 +3427,10 @@ theme_override_fonts/font = ExtResource("29_e4mws")
 theme_override_font_sizes/font_size = 7
 theme_override_styles/normal = SubResource("StyleBoxFlat_ln1cn")
 text = "ok"
+
+[node name="Checkpoint" parent="." unique_id=569286128 instance=ExtResource("30_in0jd")]
+position = Vector2(792, -62)
+proxima_fase = "uid://tj2w4ykhqg6h"
 
 [connection signal="body_entered" from="Mochila" to="Mochila" method="_on_body_entered"]
 [connection signal="body_exited" from="Mochila" to="Mochila" method="_on_body_exited"]

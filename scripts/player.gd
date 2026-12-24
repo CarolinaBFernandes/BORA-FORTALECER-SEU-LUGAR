@@ -6,8 +6,8 @@ extends CharacterBody2D
 @export var gravity: float = 520.0
 @export var limite_esquerdo: float = -550.0
 
-# Controla quando o jogador pode se movimentar
-var controles_liberados: bool = false
+# O jogador começa com os controles liberados
+var controles_liberados: bool = true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var fim_do_mapa: Marker2D = get_node_or_null("../FimDoMapa")
