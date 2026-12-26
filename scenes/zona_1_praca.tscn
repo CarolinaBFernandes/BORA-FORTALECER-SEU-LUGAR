@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://m6qql6uee6lb" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_buildings.png" id="2_8k7cf"]
 [ext_resource type="Texture2D" uid="uid://dl1nsvqd8m46d" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_background.png" id="3_7mw5m"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="4_5hrac"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="5_jbdmw"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="5_jbdmw"]
 [ext_resource type="Texture2D" uid="uid://0e6degetpdx4" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/background.png" id="6_0kiig"]
 [ext_resource type="Texture2D" uid="uid://dtx1l314bnug0" path="res://assets/environments/mp_hospital_tileset_pack_v1.0/mp_hospital_tileset_pack_v1.0/exteriors.png" id="6_3sgd8"]
 [ext_resource type="Texture2D" uid="uid://bp6tuswsxurmu" path="res://assets/Free Park Zone Tileset/3 Objects/Fountain/1.png" id="7_3sgd8"]
@@ -28,7 +28,6 @@
 [ext_resource type="PackedScene" uid="uid://dfsvfiadaa43a" path="res://dupla_conversa.tscn" id="26_0ngst"]
 [ext_resource type="Script" uid="uid://bbx8jwynbeaht" path="res://scenes/interface_popup.gd" id="27_vdthk"]
 [ext_resource type="Shader" uid="uid://c3tju7hcpxyux" path="res://scenes/zona_1_praca.gdshader" id="28_in0jd"]
-[ext_resource type="FontFile" uid="uid://djry7md7dtvog" path="res://assets/8-bit-hud.ttf" id="29_e4mws"]
 [ext_resource type="PackedScene" uid="uid://bs1v1u0rbuop1" path="res://scenes/checkpoint.tscn" id="30_in0jd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
@@ -3399,8 +3398,7 @@ offset_top = 8.0
 offset_right = 230.0
 offset_bottom = 26.0
 theme_override_colors/font_color = Color(0.9607843, 0.84313726, 0.43137255, 1)
-theme_override_fonts/font = ExtResource("29_e4mws")
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 12
 text = "SEU OBJETIVO"
 horizontal_alignment = 1
 
@@ -3410,8 +3408,7 @@ offset_left = 12.0
 offset_top = 27.0
 offset_right = 228.0
 offset_bottom = 110.0
-theme_override_fonts/font = ExtResource("29_e4mws")
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 10
 text = "Colete itens e converse com os moradores! Tome cuidado com as fake news falsas que circulam pela cidade."
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -3423,8 +3420,7 @@ offset_top = 85.0
 offset_right = 130.0
 offset_bottom = 105.0
 theme_override_constants/h_separation = 2
-theme_override_fonts/font = ExtResource("29_e4mws")
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_ln1cn")
 text = "ok"
 

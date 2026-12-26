@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dq7gq3vjjxooo"]
+
+[ext_resource type="Script" uid="uid://co4uu0hvcwp5m" path="res://scripts/TelaFinal.gd" id="1_kqfmf"]
+
+[node name="TelaFinal" type="CanvasLayer" unique_id=1544640744]
+script = ExtResource("1_kqfmf")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1249739425]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PainelResultado" type="Panel" parent="." unique_id=2100996439]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Titulo" type="Label" parent="PainelResultado" unique_id=260176069]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Pontuacao" type="Label" parent="PainelResultado" unique_id=23783510]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Conexao" type="Label" parent="PainelResultado" unique_id=267882389]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Sinais" type="Label" parent="PainelResultado" unique_id=1668249833]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Mensagem" type="Label" parent="PainelResultado" unique_id=1448233018]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="BotaoJogarNovamente" type="Button" parent="PainelResultado" unique_id=1125617223]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

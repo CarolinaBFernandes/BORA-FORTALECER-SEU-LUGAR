@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://doxpwul03d35h" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_vegetation.png" id="5_eel1b"]
 [ext_resource type="Texture2D" uid="uid://dq3mymf3mnd56" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/bathroom.png" id="6_by24s"]
 [ext_resource type="Texture2D" uid="uid://dj0l0pntl2ucm" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/garage.png" id="6_gl6j1"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="7_obj8j"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="7_obj8j"]
 [ext_resource type="Texture2D" uid="uid://b64w73g76rpvu" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/kitchen.png" id="7_t225p"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="11_by24s"]
 [ext_resource type="Texture2D" uid="uid://cb4ghwqq6rmty" path="res://assets/environments/placacafe.png" id="13_by24s"]
