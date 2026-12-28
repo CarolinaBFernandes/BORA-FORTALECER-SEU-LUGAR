@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cgjbhr7ocpsdb"]
+
+[ext_resource type="Script" uid="uid://bpl6uppkwhocv" path="res://scenes/controles_mobile.gd" id="1_mamv0"]
+[ext_resource type="Texture2D" uid="uid://vnbcqftxuulc" path="res://assets/ui/controles_mobile/esquerda_normal.png" id="2_kv36f"]
+[ext_resource type="Texture2D" uid="uid://cqoj540wd5l5x" path="res://assets/ui/controles_mobile/esquerda_pressionado.png" id="3_qgjl0"]
+[ext_resource type="Texture2D" uid="uid://dt8su36n762e5" path="res://assets/ui/controles_mobile/direita_normal.png" id="4_iqx2u"]
+[ext_resource type="Texture2D" uid="uid://cyfh16c83quby" path="res://assets/ui/controles_mobile/direita_pressionado.png" id="5_lqjih"]
+[ext_resource type="Texture2D" uid="uid://blfrdfuul0lwe" path="res://assets/ui/controles_mobile/pulo_normal.png" id="6_lj0xy"]
+[ext_resource type="Texture2D" uid="uid://b8ri6hqnga6ch" path="res://assets/ui/controles_mobile/pulo_pressionado.png" id="7_ujhjm"]
+[ext_resource type="Texture2D" uid="uid://crhypkjm6rnga" path="res://assets/ui/controles_mobile/interagir_normal.png" id="8_65eot"]
+[ext_resource type="Texture2D" uid="uid://oreqs3422h2u" path="res://assets/ui/controles_mobile/interagir_pressionado.png" id="9_ijlyq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4owhc"]
+radius = 120.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7vvv0"]
+radius = 120.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qabrm"]
+radius = 120.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l2oee"]
+radius = 120.0
+
+[node name="ControlesMobile" type="CanvasLayer" unique_id=459570602]
+script = ExtResource("1_mamv0")
+
+[node name="BotaoEsquerda" type="TouchScreenButton" parent="." unique_id=1980373214]
+position = Vector2(35, 140)
+scale = Vector2(0.18, 0.18)
+texture_normal = ExtResource("2_kv36f")
+texture_pressed = ExtResource("3_qgjl0")
+shape = SubResource("CircleShape2D_4owhc")
+action = "ui_left"
+visibility_mode = 1
+
+[node name="BotaoDireita" type="TouchScreenButton" parent="." unique_id=359878438]
+position = Vector2(85, 140)
+scale = Vector2(0.18, 0.18)
+texture_normal = ExtResource("4_iqx2u")
+texture_pressed = ExtResource("5_lqjih")
+shape = SubResource("CircleShape2D_7vvv0")
+action = "ui_right"
+visibility_mode = 1
+
+[node name="BotaoPulo" type="TouchScreenButton" parent="." unique_id=1796990752]
+position = Vector2(235, 140)
+scale = Vector2(0.18, 0.18)
+texture_normal = ExtResource("6_lj0xy")
+texture_pressed = ExtResource("7_ujhjm")
+shape = SubResource("CircleShape2D_qabrm")
+action = "ui_accept"
+visibility_mode = 1
+
+[node name="BotaoInteragir" type="TouchScreenButton" parent="." unique_id=160369463]
+position = Vector2(285, 140)
+scale = Vector2(0.18, 0.18)
+texture_normal = ExtResource("8_65eot")
+texture_pressed = ExtResource("9_ijlyq")
+shape = SubResource("CircleShape2D_l2oee")
+action = "interagir"
+visibility_mode = 1

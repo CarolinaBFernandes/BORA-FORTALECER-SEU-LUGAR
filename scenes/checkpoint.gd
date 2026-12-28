@@ -83,27 +83,29 @@ func mostrar_balao() -> void:
 	balao_atual.say("Pressione 'E' para ir até a próxima fase.")
 
 
-# Detectar tecla E e carregar próxima fase
+# Detectar ação de interação e carregar próxima fase
 func _input(event: InputEvent) -> void:
 	if not jogador_perto or transicao_iniciada:
 		return
 
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_E:
-			print("TECLA E RECONHECIDA!")
-			print("Próxima fase: ", proxima_fase)
+	if event.is_action_pressed("interagir"):
+		if event is InputEventKey and event.echo:
+			return
 
-			transicao_iniciada = true
-			get_viewport().set_input_as_handled()
+		print("INTERAÇÃO RECONHECIDA!")
+		print("Próxima fase: ", proxima_fase)
 
-			if is_instance_valid(balao_atual):
-				balao_atual.queue_free()
+		transicao_iniciada = true
+		get_viewport().set_input_as_handled()
 
-			if tween_brilho != null:
-				tween_brilho.kill()
+		if is_instance_valid(balao_atual):
+			balao_atual.queue_free()
 
-			var erro = get_tree().change_scene_to_file(proxima_fase)
+		if tween_brilho != null:
+			tween_brilho.kill()
 
-			if erro != OK:
-				print("ERRO AO CARREGAR A FASE: ", erro)
-				transicao_iniciada = false
+		var erro = get_tree().change_scene_to_file(proxima_fase)
+
+		if erro != OK:
+			print("ERRO AO CARREGAR A FASE: ", erro)
+			transicao_iniciada = false

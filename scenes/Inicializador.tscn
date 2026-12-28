@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ytr8kabnikwo"]
+
+[ext_resource type="Script" uid="uid://dysqdvgjy7vn" path="res://scenes/inicializador.gd" id="1_wog3p"]
+
+[node name="Inicializador" type="Node" unique_id=21202399]
+script = ExtResource("1_wog3p")

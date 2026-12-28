@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cvy5yo33m7i1w" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/Clipboard.png" id="18_jivnu"]
 [ext_resource type="Script" uid="uid://boi0ss5o2mquu" path="res://prancheta.gd" id="18_qvwmw"]
 [ext_resource type="PackedScene" uid="uid://bs1v1u0rbuop1" path="res://scenes/checkpoint.tscn" id="20_42c05"]
+[ext_resource type="PackedScene" uid="uid://cgjbhr7ocpsdb" path="res://scenes/ControlesMobile.tscn" id="21_buf4i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
 texture = ExtResource("1_l15sq")
@@ -8890,6 +8891,8 @@ texture = ExtResource("18_jivnu")
 [node name="Checkpoint" parent="." unique_id=80359461 instance=ExtResource("20_42c05")]
 position = Vector2(820, -62)
 proxima_fase = "uid://51dxtmqxsflx"
+
+[node name="ControlesMobile" parent="." unique_id=459570602 instance=ExtResource("21_buf4i")]
 
 [editable path="NPC_praca"]
 [editable path="PapelLixo"]

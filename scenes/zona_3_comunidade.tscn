@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://bi5lfxyfh4pao" path="res://assets/characters/MinifolksVillagers/Outline/MiniPeasant.png" id="19_y3y8h"]
 [ext_resource type="Texture2D" uid="uid://c3jex0qdw71s1" path="res://assets/environments/Torre de comunicação pixel art.png" id="22_tcva5"]
 [ext_resource type="Script" uid="uid://lna2ajwrpolv" path="res://scenes/antena.gd" id="22_xcvvk"]
+[ext_resource type="PackedScene" uid="uid://cgjbhr7ocpsdb" path="res://scenes/ControlesMobile.tscn" id="24_4dvgm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tipki"]
 texture = ExtResource("1_xbf5f")
@@ -12509,6 +12510,8 @@ texture = ExtResource("22_tcva5")
 position = Vector2(665.5, -87.5)
 shape = SubResource("RectangleShape2D_2py4y")
 debug_color = Color(0, 0.5882353, 0.7647059, 0.8666667)
+
+[node name="ControlesMobile" parent="." unique_id=459570602 instance=ExtResource("24_4dvgm")]
 
 [editable path="NPC_praca"]
 [editable path="NPC_praca2"]

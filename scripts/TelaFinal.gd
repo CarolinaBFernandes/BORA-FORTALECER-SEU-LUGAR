@@ -10,10 +10,13 @@ extends CanvasLayer
 @onready var mensagem: Label = $PainelResultado/Mensagem
 @onready var botao: Button = $PainelResultado/BotaoJogarNovamente
 
+var quadradinhos: Array[ColorRect] = []
+
 
 func _ready() -> void:
 	configurar_layout()
 	configurar_visual()
+	criar_quadradinhos()
 	mostrar_resultado()
 
 	botao.pressed.connect(_on_botao_jogar_novamente_pressed)
@@ -25,25 +28,35 @@ func configurar_layout() -> void:
 	fundo.color = Color(0, 0, 0, 0.65)
 	fundo.mouse_filter = Control.MOUSE_FILTER_STOP
 
-	painel.position = Vector2(18, 10)
+	# Painel centralizado na resolução 320 x 180
 	painel.size = Vector2(284, 160)
+	painel.position = Vector2(
+		(320.0 - painel.size.x) / 2.0,
+		(180.0 - painel.size.y) / 2.0
+	)
 
-	titulo.position = Vector2(8, 7)
+	# Título
+	titulo.position = Vector2(8, 8)
 	titulo.size = Vector2(268, 17)
 
-	pontuacao.position = Vector2(8, 25)
+	# Pontuação
+	pontuacao.position = Vector2(8, 28)
 	pontuacao.size = Vector2(268, 22)
 
-	conexao.position = Vector2(8, 47)
+	# Texto conexão
+	conexao.position = Vector2(8, 51)
 	conexao.size = Vector2(268, 13)
 
-	sinais.position = Vector2(8, 60)
-	sinais.size = Vector2(268, 17)
+	# Área dos quadradinhos
+	sinais.position = Vector2(8, 65)
+	sinais.size = Vector2(268, 15)
 
-	mensagem.position = Vector2(15, 81)
-	mensagem.size = Vector2(254, 40)
+	# Mensagem
+	mensagem.position = Vector2(15, 84)
+	mensagem.size = Vector2(254, 39)
 
-	botao.position = Vector2(87, 130)
+	# Botão
+	botao.position = Vector2(87, 132)
 	botao.size = Vector2(110, 20)
 
 
@@ -59,9 +72,10 @@ func configurar_visual() -> void:
 	configurar_label(titulo, 10, Color("#F4D66B"))
 	configurar_label(pontuacao, 16, Color.WHITE)
 	configurar_label(conexao, 8, Color("#F4D66B"))
-	configurar_label(sinais, 12, Color("#F4D66B"))
+	configurar_label(sinais, 8, Color.WHITE)
 	configurar_label(mensagem, 8, Color.WHITE)
 
+	sinais.text = ""
 	mensagem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var estilo_botao := StyleBoxFlat.new()
@@ -90,6 +104,29 @@ func configurar_label(
 	label.add_theme_color_override("font_color", cor)
 
 
+# CRIAR OS SETE QUADRADOS VISUAIS
+func criar_quadradinhos() -> void:
+	var largura_quadrado := 10.0
+	var espacamento := 3.0
+	var largura_total := 7 * largura_quadrado + 6 * espacamento
+
+	var inicio_x := (284.0 - largura_total) / 2.0
+
+	for i in range(7):
+		var quadrado := ColorRect.new()
+
+		quadrado.size = Vector2(10, 10)
+		quadrado.position = Vector2(
+			inicio_x + i * (largura_quadrado + espacamento),
+			68
+		)
+		quadrado.color = Color("#555555")
+		quadrado.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		painel.add_child(quadrado)
+		quadradinhos.append(quadrado)
+
+
 # IDENTIFICAR A CLASSIFICAÇÃO DO JOGADOR
 func mostrar_resultado() -> void:
 	var tracos: int = GameManager.get_tracos_conexao()
@@ -97,12 +134,11 @@ func mostrar_resultado() -> void:
 	pontuacao.text = str(tracos) + " / 7"
 	conexao.text = "CONEXÃO"
 
-	sinais.text = ""
 	for i in range(7):
 		if i < tracos:
-			sinais.text += "■ "
+			quadradinhos[i].color = Color("#F4D66B")
 		else:
-			sinais.text += "□ "
+			quadradinhos[i].color = Color("#555555")
 
 	if tracos <= 1:
 		titulo.text = "CONEXÃO CRÍTICA"

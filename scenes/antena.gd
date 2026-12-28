@@ -12,9 +12,13 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 
-func _process(_delta: float) -> void:
-	if jogador_perto and Input.is_action_just_pressed("interagir"):
-		publicar()
+func _input(event: InputEvent) -> void:
+	if jogador_perto and not publicacao_iniciada:
+		if event.is_action_pressed("interagir"):
+			if event is InputEventKey and event.echo:
+				return
+
+			publicar()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -44,7 +48,6 @@ func mostrar_balao() -> void:
 
 	get_parent().add_child(balao)
 
-	# Procura o Sprite2D entre os filhos da antena.
 	var posicao_base: Vector2 = global_position
 
 	for filho in get_children():
