@@ -6,20 +6,17 @@ extends CharacterBody2D
 @export var gravity: float = 520.0
 @export var limite_esquerdo: float = -550.0
 
-# O jogador começa com os controles liberados
 var controles_liberados: bool = true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var fim_do_mapa: Marker2D = get_node_or_null("../FimDoMapa")
 @onready var sinal_wifi: AnimatedSprite2D = $SinalWifi
+@onready var audio_pulo: AudioStreamPlayer = $AudioPulo
 
 
 func _physics_process(delta: float) -> void:
-
-	# ATUALIZAR SINAL WI-FI
 	if sinal_wifi != null:
 		var valor = GameManager.sinal_credibilidade
-
 		if valor < 12:
 			sinal_wifi.frame = 0
 		elif valor < 25:
@@ -37,46 +34,34 @@ func _physics_process(delta: float) -> void:
 		else:
 			sinal_wifi.frame = 7
 
-	# BLOQUEAR MOVIMENTO ENQUANTO A POP-UP ESTIVER ABERTA
 	if not controles_liberados:
 		velocity = Vector2.ZERO
 		sprite.play("idle")
 		move_and_slide()
 		return
 
-	# GRAVIDADE
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
-	# PULO
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = jump_velocity
+		audio_pulo.play()
 
-	# MOVIMENTO HORIZONTAL
 	var direction = Input.get_axis("ui_left", "ui_right")
 	velocity.x = direction * speed
-
-	# MOVIMENTAÇÃO
 	move_and_slide()
 
-	# LIMITES DO CENÁRIO
 	var limite_direito = INF
 	if is_instance_valid(fim_do_mapa):
 		limite_direito = fim_do_mapa.global_position.x
 
-	global_position.x = clampf(
-		global_position.x,
-		limite_esquerdo,
-		limite_direito
-	)
+	global_position.x = clampf(global_position.x, limite_esquerdo, limite_direito)
 
-	# VIRAR PERSONAGEM
 	if direction < 0:
 		sprite.flip_h = true
 	elif direction > 0:
 		sprite.flip_h = false
 
-	# ANIMAÇÕES
 	if not is_on_floor():
 		sprite.play("jump")
 	elif direction != 0:

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cdreid28gfxnc"]
+
+[ext_resource type="Script" uid="uid://ciouxtu35v4qk" path="res://scenes/BotaoAudio.gd" id="1_ci8c3"]
+[ext_resource type="Texture2D" uid="uid://bxumbip3x54av" path="res://assets/ui/som_ligado.png" id="2_l6olx"]
+
+[node name="BotaoAudio" type="CanvasLayer" unique_id=1257501956]
+script = ExtResource("1_ci8c3")
+
+[node name="Botao" type="TextureButton" parent="." unique_id=1960255746]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 24.0
+accessibility_name = "Botao"
+texture_normal = ExtResource("2_l6olx")
+texture_pressed = ExtResource("2_l6olx")
+texture_hover = ExtResource("2_l6olx")
+ignore_texture_size = true
+stretch_mode = 0

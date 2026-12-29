@@ -9,11 +9,16 @@ extends CanvasLayer
 @onready var sinais: Label = $PainelResultado/Sinais
 @onready var mensagem: Label = $PainelResultado/Mensagem
 @onready var botao: Button = $PainelResultado/BotaoJogarNovamente
+@onready var audio_game_over: AudioStreamPlayer = $AudioGameOver
 
 var quadradinhos: Array[ColorRect] = []
 
 
 func _ready() -> void:
+	# Parar a música principal e tocar o Game Over
+	Musica.stop()
+	audio_game_over.play()
+
 	configurar_layout()
 	configurar_visual()
 	criar_quadradinhos()
@@ -28,34 +33,27 @@ func configurar_layout() -> void:
 	fundo.color = Color(0, 0, 0, 0.65)
 	fundo.mouse_filter = Control.MOUSE_FILTER_STOP
 
-	# Painel centralizado na resolução 320 x 180
 	painel.size = Vector2(284, 160)
 	painel.position = Vector2(
 		(320.0 - painel.size.x) / 2.0,
 		(180.0 - painel.size.y) / 2.0
 	)
 
-	# Título
 	titulo.position = Vector2(8, 8)
 	titulo.size = Vector2(268, 17)
 
-	# Pontuação
 	pontuacao.position = Vector2(8, 28)
 	pontuacao.size = Vector2(268, 22)
 
-	# Texto conexão
 	conexao.position = Vector2(8, 51)
 	conexao.size = Vector2(268, 13)
 
-	# Área dos quadradinhos
 	sinais.position = Vector2(8, 65)
 	sinais.size = Vector2(268, 15)
 
-	# Mensagem
 	mensagem.position = Vector2(15, 84)
 	mensagem.size = Vector2(254, 39)
 
-	# Botão
 	botao.position = Vector2(87, 132)
 	botao.size = Vector2(110, 20)
 
@@ -143,19 +141,15 @@ func mostrar_resultado() -> void:
 	if tracos <= 1:
 		titulo.text = "CONEXÃO CRÍTICA"
 		mensagem.text = "Parece que a conexão com a comunidade foi bastante prejudicada..."
-
 	elif tracos <= 3:
 		titulo.text = "CONEXÃO FRACA"
 		mensagem.text = "Ainda há muito trabalho pela frente para fortalecer a conexão local."
-
 	elif tracos <= 5:
 		titulo.text = "CONEXÃO RAZOÁVEL"
 		mensagem.text = "Você conseguiu melhorar a conexão, mas ainda existem desafios."
-
 	elif tracos == 6:
 		titulo.text = "QUASE CONECTADO"
 		mensagem.text = "Muito bem! Você está perto de alcançar uma comunidade totalmente conectada."
-
 	else:
 		titulo.text = "CONEXÃO MÁXIMA!"
 		mensagem.text = "Parabéns! Você fortaleceu a conexão e conquistou todos os sinais de Wi-Fi!"
@@ -164,6 +158,9 @@ func mostrar_resultado() -> void:
 # VOLTAR PARA A TELA INICIAL
 func _on_botao_jogar_novamente_pressed() -> void:
 	GameManager.sinal_credibilidade = 25
+
+	# Retomar a música principal
+	Musica.play()
 
 	get_tree().change_scene_to_file(
 		"res://scenes/tela_inicial.tscn"

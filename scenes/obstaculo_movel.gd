@@ -1,11 +1,12 @@
+
 extends Area2D
 
 @export var textura_item: Texture2D 
 @export var mensagem_noticia: String = "Boato! Torneio da praça foi cancelado—fonte: ouvi dizer! (-1 sinal)"
-@export var valor_sinal: int = -13 # Negativo = tira 1 barrinha de sinal
+@export var valor_sinal: int = -13
 @export var distancia_patrulha: float = 28.0
 @export var velocidade: float = 25.0
-@export var girar_sprite: bool = false # girar ou nao a bola
+@export var girar_sprite: bool = false
 
 var direcao: int = 1
 var pos_x_inicial: float = 0.0
@@ -13,10 +14,10 @@ var ja_coletou: bool = false
 var label_noticia: Label = null
 var tween_brilho: Tween = null
 
+
 func _ready() -> void:
 	pos_x_inicial = position.x
 
-	
 	if textura_item != null:
 		$Sprite2D.texture = textura_item
 
@@ -34,11 +35,11 @@ func _ready() -> void:
 	label_noticia.visible = false
 	add_child(label_noticia)
 
-	
 	# Brilho vermelho mais claro e suave
 	tween_brilho = create_tween().set_loops()
 	tween_brilho.tween_property($Sprite2D, "modulate", Color(1.45, 0.72, 0.72, 1.0), 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween_brilho.tween_property($Sprite2D, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
 
 func _process(delta: float) -> void:
 	if ja_coletou:
@@ -56,15 +57,21 @@ func _process(delta: float) -> void:
 		position.x = pos_x_inicial - distancia_patrulha
 		direcao = 1
 
+
 func _on_body_entered(body: Node2D) -> void:
 	if ja_coletou:
 		return
 
 	if body.name == "Player" or body is CharacterBody2D:
-		coletar()
+		coletar(body)
 
-func coletar() -> void:
+
+func coletar(jogador: Node2D) -> void:
 	ja_coletou = true
+
+	# Toca o som de coleta
+	if jogador.has_node("AudioInteracao"):
+		jogador.get_node("AudioInteracao").play()
 
 	if is_instance_valid(tween_brilho):
 		tween_brilho.kill()
@@ -76,4 +83,3 @@ func coletar() -> void:
 
 	await get_tree().create_timer(4.0).timeout
 	queue_free()
-	

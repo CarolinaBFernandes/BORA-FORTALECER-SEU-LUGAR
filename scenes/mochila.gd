@@ -59,6 +59,10 @@ func interagir() -> void:
 	ativar_brilho(false)
 	label_noticia.visible = true
 
+	# Tocar o som de coleta no jogador
+	if is_instance_valid(player_perto) and player_perto.has_node("AudioInteracao"):
+		player_perto.get_node("AudioInteracao").play()
+
 	for filho in get_children():
 		if filho is Sprite2D:
 			filho.visible = false

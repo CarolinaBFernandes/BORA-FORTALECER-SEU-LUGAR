@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://c5ikif1qtonpt" path="res://assets/characters/MinifolksVillagers/Outline/MiniVillagerWoman.png" id="1_p0vlq"]
 [ext_resource type="Script" uid="uid://dtw2den2nk8a0" path="res://scripts/player.gd" id="1_v6fml"]
 [ext_resource type="Texture2D" uid="uid://b80dt4r3u444i" path="res://assets/ui/Pixel UI pack 3/05.png" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://bkdpf23eg5yv0" path="res://assets/audio/jump.mp3" id="4_mdl7e"]
+[ext_resource type="AudioStream" uid="uid://c8ke2kr8nkn5q" path="res://assets/audio/collect.mp3" id="5_qu4a1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v6fml"]
 atlas = ExtResource("1_p0vlq")
@@ -237,3 +239,11 @@ texture_filter = 1
 position = Vector2(1.0000081, -4)
 scale = Vector2(0.314, 0.3)
 sprite_frames = SubResource("SpriteFrames_qlg0r")
+
+[node name="AudioPulo" type="AudioStreamPlayer" parent="." unique_id=1840620484]
+stream = ExtResource("4_mdl7e")
+volume_db = -10.0
+
+[node name="AudioInteracao" type="AudioStreamPlayer" parent="." unique_id=1599307145]
+stream = ExtResource("5_qu4a1")
+volume_db = -10.0

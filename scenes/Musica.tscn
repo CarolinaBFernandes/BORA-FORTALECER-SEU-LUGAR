@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://daone5mses2l"]
+
+[ext_resource type="AudioStream" uid="uid://qh2gcgrh2ymm" path="res://assets/audio/song.mp3" id="1_ipqth"]
+
+[node name="Musica" type="AudioStreamPlayer" unique_id=6478981]
+stream = ExtResource("1_ipqth")
+autoplay = true
+parameters/looping = true

@@ -82,11 +82,15 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	if body.name == "Player" or body is CharacterBody2D:
-		coletar()
+		coletar(body)
 
 
-func coletar() -> void:
+func coletar(jogador: Node2D) -> void:
 	ja_coletou = true
+
+	# Toca o som de coleta
+	if jogador.has_node("AudioInteracao"):
+		jogador.get_node("AudioInteracao").play()
 
 	# Interrompe as animações
 	if is_instance_valid(tween_brilho):

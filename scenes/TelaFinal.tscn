@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dq7gq3vjjxooo"]
 
 [ext_resource type="Script" uid="uid://co4uu0hvcwp5m" path="res://scripts/TelaFinal.gd" id="1_kqfmf"]
+[ext_resource type="AudioStream" uid="uid://bmur4cqulq56q" path="res://assets/audio/gameover.mp3" id="2_pdejq"]
 
 [node name="TelaFinal" type="CanvasLayer" unique_id=1544640744]
 script = ExtResource("1_kqfmf")
@@ -42,3 +43,6 @@ offset_bottom = 23.0
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
+
+[node name="AudioGameOver" type="AudioStreamPlayer" parent="." unique_id=550955748]
+stream = ExtResource("2_pdejq")

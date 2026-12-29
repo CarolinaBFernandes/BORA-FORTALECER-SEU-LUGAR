@@ -2927,7 +2927,7 @@ radius = 3.9253845
 size = Vector2(18.80342, 16.350794)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kdskt"]
-size = Vector2(57.429665, 4.726083)
+size = Vector2(57.429665, 4.081555)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jx8tp"]
 size = Vector2(2042.7883, 20)
@@ -2951,7 +2951,7 @@ size = Vector2(18.681623, 3.9791327)
 size = Vector2(14.019211, 2.8467236)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_isu2l"]
-size = Vector2(125.990906, 4.8655853)
+size = Vector2(125.990906, 5.4888763)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0okwp"]
 size = Vector2(15.258942, 4.0146217)
@@ -3295,7 +3295,7 @@ position = Vector2(-454.42642, -38.279682)
 shape = SubResource("RectangleShape2D_5iqjx")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Plataformas_Parkour" unique_id=477389655]
-position = Vector2(-510.69238, -58.281487)
+position = Vector2(-510.69238, -57.95922)
 shape = SubResource("RectangleShape2D_kdskt")
 one_way_collision = true
 
@@ -3339,7 +3339,7 @@ shape = SubResource("RectangleShape2D_ovhvi")
 one_way_collision = true
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Plataformas_Parkour" unique_id=389674169]
-position = Vector2(575.93787, -122.94392)
+position = Vector2(575.93787, -123.25556)
 shape = SubResource("RectangleShape2D_isu2l")
 one_way_collision = true
 

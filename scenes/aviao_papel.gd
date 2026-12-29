@@ -1,3 +1,4 @@
+
 extends Area2D
 
 @export var mensagem_noticia: String = "Biblioteca comunitária funciona até as 18h. +1 sinal"
@@ -40,6 +41,7 @@ func _process(delta: float) -> void:
 func iniciar_brilho() -> void:
 	if sprite == null:
 		return
+
 	tween_brilho = create_tween().set_loops()
 	tween_brilho.tween_property(sprite, "modulate", Color(1.6, 1.5, 1.1, 1.0), 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween_brilho.tween_property(sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -48,8 +50,13 @@ func iniciar_brilho() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if ja_coletado:
 		return
+
 	if body.name == "Player" or body is CharacterBody2D:
 		ja_coletado = true
+
+		# Toca o som de coleta
+		if body.has_node("AudioInteracao"):
+			body.get_node("AudioInteracao").play()
 
 		if is_instance_valid(tween_brilho):
 			tween_brilho.kill()
