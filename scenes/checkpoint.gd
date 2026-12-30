@@ -11,6 +11,8 @@ var player_ref: Node2D = null
 var balao_atual = null
 var tween_brilho: Tween = null
 var transicao_iniciada: bool = false
+var texto_terminou: bool = false
+var geracao_balao: int = 0
 
 
 func _ready() -> void:
@@ -58,6 +60,9 @@ func _on_body_exited(body: Node2D) -> void:
 	if body == player_ref:
 		jogador_perto = false
 		player_ref = null
+		texto_terminou = false
+
+		geracao_balao += 1
 
 		if is_instance_valid(balao_atual):
 			balao_atual.queue_free()
@@ -70,6 +75,13 @@ func mostrar_balao() -> void:
 	if is_instance_valid(balao_atual):
 		return
 
+	texto_terminou = false
+	geracao_balao += 1
+
+	var minha_geracao := geracao_balao
+
+	var mensagem := "Pressione 'E' para ir até a próxima fase."
+
 	balao_atual = SpeechBalloon.new()
 	balao_atual.style = "speech"
 	balao_atual.max_width = 110.0
@@ -80,32 +92,68 @@ func mostrar_balao() -> void:
 	get_parent().add_child(balao_atual)
 
 	balao_atual.global_position = global_position + Vector2(0, -25)
-	balao_atual.say("Pressione 'E' para ir até a próxima fase.")
+	balao_atual.say(mensagem)
+
+	# Espera o texto terminar de ser digitado
+	var duracao_digitacao: float = float(mensagem.length()) / maxf(velocidade_texto, 1.0)
+
+	await get_tree().create_timer(duracao_digitacao).timeout
+
+	if minha_geracao == geracao_balao and jogador_perto:
+		texto_terminou = true
+		print("Texto do checkpoint terminou. Interação liberada!")
 
 
-# Detectar ação de interação e carregar próxima fase
+# Detectar ação de interação
 func _input(event: InputEvent) -> void:
-	if not jogador_perto or transicao_iniciada:
+	if not jogador_perto:
 		return
 
-	if event.is_action_pressed("interagir"):
-		if event is InputEventKey and event.echo:
-			return
+	if transicao_iniciada:
+		return
 
-		print("INTERAÇÃO RECONHECIDA!")
-		print("Próxima fase: ", proxima_fase)
+	# Impede interação enquanto o texto está sendo digitado
+	if not texto_terminou:
+		return
 
-		transicao_iniciada = true
-		get_viewport().set_input_as_handled()
+	if not event.is_action_pressed("interagir"):
+		return
 
-		if is_instance_valid(balao_atual):
-			balao_atual.queue_free()
+	if event is InputEventKey and event.echo:
+		return
 
-		if tween_brilho != null:
-			tween_brilho.kill()
+	print("INTERAÇÃO RECONHECIDA!")
+	print("Próxima fase: ", proxima_fase)
 
-		var erro = get_tree().change_scene_to_file(proxima_fase)
+	transicao_iniciada = true
+	get_viewport().set_input_as_handled()
 
-		if erro != OK:
-			print("ERRO AO CARREGAR A FASE: ", erro)
-			transicao_iniciada = false
+	if is_instance_valid(balao_atual):
+		balao_atual.queue_free()
+
+	balao_atual = null
+
+	if tween_brilho != null:
+		tween_brilho.kill()
+		tween_brilho = null
+
+	# Adia a troca de cena para depois do evento de interação
+	call_deferred("_trocar_de_fase")
+
+
+# Carregar próxima fase
+func _trocar_de_fase() -> void:
+	if not ResourceLoader.exists(proxima_fase):
+		print("ERRO: A próxima fase não foi encontrada: ", proxima_fase)
+		transicao_iniciada = false
+		iniciar_brilho()
+		return
+
+	var erro := get_tree().change_scene_to_file(proxima_fase)
+
+	if erro != OK:
+		print("ERRO AO CARREGAR A FASE: ", erro)
+		transicao_iniciada = false
+		iniciar_brilho()
+	else:
+		print("FASE CARREGADA COM SUCESSO!")

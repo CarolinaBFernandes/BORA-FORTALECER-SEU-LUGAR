@@ -152,7 +152,7 @@ func mostrar_resultado() -> void:
 		mensagem.text = "Muito bem! Você está perto de alcançar uma comunidade totalmente conectada."
 	else:
 		titulo.text = "CONEXÃO MÁXIMA!"
-		mensagem.text = "Parabéns! Você fortaleceu a conexão e conquistou todos os sinais de Wi-Fi!"
+		mensagem.text = "Parabéns! Você fortaleceu totalmente a conexão com a comunidade!"
 
 
 # VOLTAR PARA A TELA INICIAL
