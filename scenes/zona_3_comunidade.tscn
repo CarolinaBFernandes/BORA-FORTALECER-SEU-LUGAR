@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dl1nsvqd8m46d" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_background.png" id="3_q75x4"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="4_pleog"]
 [ext_resource type="Texture2D" uid="uid://bprbq8v4grkfp" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/buildings.png" id="5_pleog"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="5_xbf5f"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="5_xbf5f"]
 [ext_resource type="Texture2D" uid="uid://dindwoxlbj2in" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/shops.png" id="6_afw0h"]
 [ext_resource type="Texture2D" uid="uid://cn3mbscuh5ij5" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/tilemap_all.png" id="7_fufua"]
 [ext_resource type="Texture2D" uid="uid://dgxkvhu4w7ih0" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/tilemap_all.png" id="8_o5xlv"]
@@ -20,7 +20,11 @@
 [ext_resource type="Script" uid="uid://bgjq7evsfw1s3" path="res://scenes/folha_jornal.gd" id="14_4dvgm"]
 [ext_resource type="Script" uid="uid://bheu4tevg4alu" path="res://scenes/area_computador.gd" id="14_ni5vg"]
 [ext_resource type="Texture2D" uid="uid://prrtgtw7uh3p" path="res://assets/environments/cafe.png" id="16_2yr70"]
+[ext_resource type="Script" uid="uid://c75is30chls37" path="res://scenes/cafe_fonte_primaria.gd" id="16_7wedo"]
+[ext_resource type="Texture2D" uid="uid://bikpxeytppwmc" path="res://assets/characters/MinifolksVillagers/Outline/MiniOldWoman.png" id="17_y3y8h"]
+[ext_resource type="Script" uid="uid://b5ytu7ukm2fuu" path="res://scenes/cosme.gd" id="19_n52rj"]
 [ext_resource type="Texture2D" uid="uid://bi5lfxyfh4pao" path="res://assets/characters/MinifolksVillagers/Outline/MiniPeasant.png" id="19_y3y8h"]
+[ext_resource type="Texture2D" uid="uid://dacewavdv3ly1" path="res://assets/characters/MinifolksVillagers/NPC6.png" id="20_vb2v6"]
 [ext_resource type="Texture2D" uid="uid://c3jex0qdw71s1" path="res://assets/environments/Torre de comunicação pixel art.png" id="22_tcva5"]
 [ext_resource type="Script" uid="uid://lna2ajwrpolv" path="res://scenes/antena.gd" id="22_xcvvk"]
 [ext_resource type="PackedScene" uid="uid://cgjbhr7ocpsdb" path="res://scenes/ControlesMobile.tscn" id="24_4dvgm"]
@@ -12157,6 +12161,125 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kovo3"]
+atlas = ExtResource("17_y3y8h")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogkdi"]
+atlas = ExtResource("17_y3y8h")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1h2f"]
+atlas = ExtResource("17_y3y8h")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2c8a"]
+atlas = ExtResource("17_y3y8h")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5h11f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kovo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogkdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1h2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2c8a")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxops"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrovq"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jvph"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxvbt"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smdms"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb7sf"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bli63"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxuoe"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yexhw"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uiex"]
+atlas = ExtResource("20_vb2v6")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bx8n8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxops")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrovq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jvph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxvbt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smdms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb7sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bli63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxuoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yexhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0uiex")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 5.0
+}]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_vb2v6"]
 atlas = ExtResource("19_y3y8h")
 region = Rect2(0, 0, 32, 32)
@@ -12401,19 +12524,50 @@ texture = ExtResource("2_2c1x1")
 region_enabled = true
 region_rect = Rect2(480, 16, 16, 8)
 
-[node name="NPC_praca" parent="." unique_id=1357461997 instance=ExtResource("12_2yr70")]
-fala_npc = "Boa tarde, jovem do jornal. Publique esta noticia: A implementação da infraestrutura urbana será realizada mediante 
-procedimentos administrativos..."
-pensamento_player = "Talvez eu devesse subir para o escritório e simplificar a mensagem para melhorar a clareza e acessibilidade."
+[node name="PadreAnselmo" parent="." unique_id=1357461997 node_paths=PackedStringArray("dona_lurdinha", "cosme_npc") instance=ExtResource("12_2yr70")]
+script = ExtResource("16_7wedo")
+dona_lurdinha = NodePath("../DonaLurdinha")
+cosme_npc = NodePath("../Cosme")
+tempo_leitura = 2.8
+ganho_credibilidade_correto = 13
+perda_credibilidade_errado = 13
+offset_cabeca_player = -24.0
+fala_lurdinha = "Dona Lurdinha: Um pingado pra repórter! Olha, quem está aqui em minha frente, é o Padre Anselmo, comendo pão de queijo."
+fala_padre = "Padre Anselmo: Ah, a nossa jornalista! Que bom te ver. Vamos ter quermesse no sábado, viu? O dinheiro das barraquinhas vai para o telhado da creche."
+resposta_correta_padre = "Padre Anselmo: Sábado, das quatro às dez, no pátio da igreja. Vai ter canjica da Dona Lurdinha e o quadrilhão das crianças!"
+resposta_correta_jornalista = "Jornalista Maria: E a informação veio de quem organiza. Fonte primária, notícia de primeira! Agora tenho que ir publicar a notícia! (Devo subir na cafeteria, pular pelas plataformas e alcançar o escritório)"
+resposta_correta_lurdinha = "Dona Lurdinha: E com canjica garantida!"
+fala_cosme_boato = "Cosme Espalha Boato: Vai ter show de banda famosa na quermesse! ( -1 sinal )"
 
-[node name="AnimatedSprite2D" parent="NPC_praca" index="0" unique_id=1636965722]
+[node name="AnimatedSprite2D" parent="PadreAnselmo" index="0" unique_id=1636965722]
 position = Vector2(-176, -50.815)
 scale = Vector2(1.2, 1.337)
 sprite_frames = SubResource("SpriteFrames_vb2v6")
 frame_progress = 0.0
 
-[node name="CollisionShape2D" parent="NPC_praca" index="1" unique_id=811618622]
+[node name="CollisionShape2D" parent="PadreAnselmo" index="1" unique_id=811618622]
 position = Vector2(-176, -38)
+
+[node name="DonaLurdinha" type="Node2D" parent="." unique_id=724577024]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="DonaLurdinha" unique_id=2052160278]
+position = Vector2(-152.99998, -46.999996)
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_5h11f")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+
+[node name="Cosme" type="Node2D" parent="." unique_id=1569780365]
+script = ExtResource("19_n52rj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Cosme" unique_id=1158388082]
+position = Vector2(10, -48)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_bx8n8")
+animation = &"idle"
+autoplay = "walking"
+flip_h = true
 
 [node name="NPC_praca2" parent="." unique_id=1700357396 instance=ExtResource("12_2yr70")]
 position = Vector2(484, 0)
@@ -12438,7 +12592,7 @@ script = ExtResource("14_4dvgm")
 offsets_por_frame = Array[Vector2]([Vector2(0, 0), Vector2(0, -1), Vector2(0, 1), Vector2(0, 0)])
 
 [node name="Player" parent="." unique_id=1242715408 instance=ExtResource("5_xbf5f")]
-position = Vector2(215, -58)
+position = Vector2(-215, -53)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1437997367]
 
@@ -12492,7 +12646,7 @@ one_way_collision = true
 
 [node name="AreaImpressora" type="Area2D" parent="." unique_id=298855710]
 script = ExtResource("14_ni5vg")
-mensagem = "Notícia reescrita: A obra da cidade começa segunda-feira. (+1 sinal)"
+mensagem = "Notícia publicada! +1 sinal."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaImpressora" unique_id=82322970]
 position = Vector2(367, -305)
@@ -12513,5 +12667,5 @@ debug_color = Color(0, 0.5882353, 0.7647059, 0.8666667)
 
 [node name="ControlesMobile" parent="." unique_id=459570602 instance=ExtResource("24_4dvgm")]
 
-[editable path="NPC_praca"]
+[editable path="PadreAnselmo"]
 [editable path="NPC_praca2"]

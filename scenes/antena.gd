@@ -56,7 +56,7 @@ func mostrar_balao() -> void:
 			break
 
 	balao.global_position = posicao_base + Vector2(0, -25)
-	balao.say("Aperte 'E' para publicar.")
+	balao.say("Aperte 'E' para publicar o jornal.")
 
 	print("Posição da área: ", global_position)
 	print("Posição do balão: ", balao.global_position)
