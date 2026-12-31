@@ -8,7 +8,7 @@ var sinal_credibilidade: int = 0
 # Altera a pontuação, limitada entre 0 e 100
 func alterar_sinal(valor: int) -> void:
 	sinal_credibilidade += valor
-	sinal_credibilidade = clampi(sinal_credibilidade, 0, 100)
+	sinal_credibilidade = clampi(sinal_credibilidade, 0, 88)
 
 	print("Sinal de Credibilidade: ", sinal_credibilidade, "%")
 
