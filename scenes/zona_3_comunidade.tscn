@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dl1nsvqd8m46d" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_background.png" id="3_q75x4"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="4_pleog"]
 [ext_resource type="Texture2D" uid="uid://bprbq8v4grkfp" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/buildings.png" id="5_pleog"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="5_xbf5f"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="5_xbf5f"]
 [ext_resource type="Texture2D" uid="uid://dindwoxlbj2in" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/shops.png" id="6_afw0h"]
 [ext_resource type="Texture2D" uid="uid://cn3mbscuh5ij5" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/tilemap_all.png" id="7_fufua"]
 [ext_resource type="Texture2D" uid="uid://dgxkvhu4w7ih0" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/tilemap_all.png" id="8_o5xlv"]

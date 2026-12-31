@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://m6qql6uee6lb" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_buildings.png" id="2_8k7cf"]
 [ext_resource type="Texture2D" uid="uid://dl1nsvqd8m46d" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_background.png" id="3_7mw5m"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="4_5hrac"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="5_jbdmw"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="5_jbdmw"]
 [ext_resource type="Texture2D" uid="uid://0e6degetpdx4" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/background.png" id="6_0kiig"]
 [ext_resource type="Texture2D" uid="uid://dtx1l314bnug0" path="res://assets/environments/mp_hospital_tileset_pack_v1.0/mp_hospital_tileset_pack_v1.0/exteriors.png" id="6_3sgd8"]
 [ext_resource type="Texture2D" uid="uid://bp6tuswsxurmu" path="res://assets/Free Park Zone Tileset/3 Objects/Fountain/1.png" id="7_3sgd8"]
@@ -3270,7 +3270,7 @@ region_rect = Rect2(50, 22, 76.33193, 13.799545)
 [node name="NPC_praca" parent="." unique_id=1357461997 instance=ExtResource("12_du4es")]
 
 [node name="Player" parent="." unique_id=1242715408 instance=ExtResource("5_jbdmw")]
-position = Vector2(117.588745, -57.859024)
+position = Vector2(-490, -47)
 
 [node name="ObstaculoMovel" parent="." unique_id=1171508983 instance=ExtResource("16_kdskt")]
 z_index = 10

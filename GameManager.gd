@@ -2,7 +2,7 @@
 extends Node
 
 # Pontuação inicial do jogo
-var sinal_credibilidade: int = 25
+var sinal_credibilidade: int = 0
 
 
 # Altera a pontuação, limitada entre 0 e 100
