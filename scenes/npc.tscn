@@ -52,6 +52,7 @@ sprite_frames = SubResource("SpriteFrames_bx8n8")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.5091305
+flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=811618622]
 position = Vector2(418.6089, -38.82143)

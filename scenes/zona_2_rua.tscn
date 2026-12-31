@@ -9,14 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://doxpwul03d35h" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_vegetation.png" id="5_eel1b"]
 [ext_resource type="Texture2D" uid="uid://dq3mymf3mnd56" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/bathroom.png" id="6_by24s"]
 [ext_resource type="Texture2D" uid="uid://dj0l0pntl2ucm" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/garage.png" id="6_gl6j1"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="7_obj8j"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="7_obj8j"]
 [ext_resource type="Texture2D" uid="uid://b64w73g76rpvu" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/kitchen.png" id="7_t225p"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="11_by24s"]
 [ext_resource type="Texture2D" uid="uid://cb4ghwqq6rmty" path="res://assets/environments/placacafe.png" id="13_by24s"]
+[ext_resource type="Script" uid="uid://bf7y2eaip3i0k" path="res://scenes/seu_juca.gd" id="14_apa4q"]
 [ext_resource type="Texture2D" uid="uid://dgujgx6b7dylg" path="res://assets/characters/MinifolksVillagers/Outline/MiniVillagerMan.png" id="15_h7ikt"]
 [ext_resource type="Script" uid="uid://bx3svexuasrak" path="res://scenes/npc_praca_2.gd" id="16_apa4q"]
 [ext_resource type="PackedScene" uid="uid://bwb5m4o2hk0qb" path="res://scenes/coletavel.tscn" id="16_h7ikt"]
-[ext_resource type="Script" uid="uid://b8v5n8idwpk21" path="res://scenes/npc_praca.gd" id="16_qsubv"]
 [ext_resource type="Texture2D" uid="uid://bqmcuevbctgo" path="res://assets/characters/MinifolksVillagers/Outline/MiniOldMan.png" id="17_apa4q"]
 [ext_resource type="Script" uid="uid://buqdbqevtln4l" path="res://papellixo.gd" id="17_obj8j"]
 [ext_resource type="Texture2D" uid="uid://cvy5yo33m7i1w" path="res://assets/school stationaries and sports equipment/School Stationaries & Sports Equipment/Clipboard.png" id="18_jivnu"]
@@ -8712,44 +8712,44 @@ sources/0 = SubResource("TileSetAtlasSource_apa4q")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5iqjx"]
 size = Vector2(2048.1553, 20)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_obj8j"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwibp"]
 atlas = ExtResource("15_h7ikt")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jivnu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tfvf"]
 atlas = ExtResource("15_h7ikt")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qvwmw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7foty"]
 atlas = ExtResource("15_h7ikt")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_42c05"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jo3ro"]
 atlas = ExtResource("15_h7ikt")
 region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_buf4i"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_5h11f"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_obj8j")
+"texture": SubResource("AtlasTexture_hwibp")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jivnu")
+"texture": SubResource("AtlasTexture_4tfvf")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qvwmw")
+"texture": SubResource("AtlasTexture_7foty")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_42c05")
+"texture": SubResource("AtlasTexture_jo3ro")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cutph"]
-size = Vector2(36.626953, 17.160507)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5nok"]
+size = Vector2(45.87963, 16.212692)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_omusq"]
 atlas = ExtResource("17_apa4q")
@@ -8786,6 +8786,9 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cutph"]
+size = Vector2(36.626953, 17.160507)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2py4y"]
 size = Vector2(72, 20)
@@ -9504,23 +9507,22 @@ position = Vector2(236.71877, -43.750004)
 scale = Vector2(0.010314927, 0.010253905)
 texture = ExtResource("13_by24s")
 
-[node name="NPC_praca" type="Area2D" parent="." unique_id=1357461997]
-z_index = 3
-position = Vector2(-133, 0)
-script = ExtResource("16_qsubv")
+[node name="SeuJuca" type="Area2D" parent="." unique_id=1749269797]
+script = ExtResource("14_apa4q")
 fala_npc = "Arthur: Quando anoitece, essa rua fica tão escura que dá até medo de passar por aqui."
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC_praca" unique_id=1636965722]
-position = Vector2(419.8702, -48.34763)
-scale = Vector2(1.0397587, 1.1590366)
-sprite_frames = SubResource("SpriteFrames_buf4i")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SeuJuca" unique_id=106994773]
+light_mask = 0
+visibility_layer = 832
+position = Vector2(327.0481, -45.82331)
+sprite_frames = SubResource("SpriteFrames_5h11f")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.37997538
+flip_h = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_praca" unique_id=811618622]
-position = Vector2(418.6089, -38.82143)
-shape = SubResource("RectangleShape2D_cutph")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeuJuca" unique_id=1309428059]
+position = Vector2(325.3006, -38.619987)
+shape = SubResource("RectangleShape2D_r5nok")
 
 [node name="NPC_praca2" type="Area2D" parent="." unique_id=1776930439]
 z_index = 3
@@ -9734,8 +9736,6 @@ shape = SubResource("RectangleShape2D_s86f4")
 position = Vector2(861.5, -85)
 shape = SubResource("RectangleShape2D_irkwg")
 
-[connection signal="body_entered" from="NPC_praca" to="NPC_praca" method="_on_body_entered"]
-[connection signal="body_exited" from="NPC_praca" to="NPC_praca" method="_on_body_exited"]
 [connection signal="body_entered" from="NPC_praca2" to="NPC_praca2" method="_on_body_entered"]
 [connection signal="body_exited" from="NPC_praca2" to="NPC_praca2" method="_on_body_exited"]
 [connection signal="body_entered" from="PapelLixo" to="PapelLixo" method="_on_body_entered"]

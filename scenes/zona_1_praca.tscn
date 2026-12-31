@@ -2,10 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://bqembls24k1q1" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_doors_windows.png" id="1_8p8wr"]
 [ext_resource type="Texture2D" uid="uid://c0ema72rbswnp" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_props.png" id="1_jbdmw"]
+[ext_resource type="Script" uid="uid://b5ytu7ukm2fuu" path="res://scenes/cosme.gd" id="1_ln1cn"]
 [ext_resource type="Texture2D" uid="uid://m6qql6uee6lb" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_buildings.png" id="2_8k7cf"]
 [ext_resource type="Texture2D" uid="uid://dl1nsvqd8m46d" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_background.png" id="3_7mw5m"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="4_5hrac"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="5_jbdmw"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="5_jbdmw"]
 [ext_resource type="Texture2D" uid="uid://0e6degetpdx4" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/background.png" id="6_0kiig"]
 [ext_resource type="Texture2D" uid="uid://dtx1l314bnug0" path="res://assets/environments/mp_hospital_tileset_pack_v1.0/mp_hospital_tileset_pack_v1.0/exteriors.png" id="6_3sgd8"]
 [ext_resource type="Texture2D" uid="uid://bp6tuswsxurmu" path="res://assets/Free Park Zone Tileset/3 Objects/Fountain/1.png" id="7_3sgd8"]
@@ -26,10 +27,14 @@
 [ext_resource type="Texture2D" uid="uid://cehei80bco85w" path="res://assets/AssetsGem/cachorroquenteplaca_sem_fundo.png" id="24_0ngst"]
 [ext_resource type="Texture2D" uid="uid://bikpxeytppwmc" path="res://assets/characters/MinifolksVillagers/Outline/MiniOldWoman.png" id="25_nmfjr"]
 [ext_resource type="PackedScene" uid="uid://dfsvfiadaa43a" path="res://dupla_conversa.tscn" id="26_0ngst"]
+[ext_resource type="Script" uid="uid://42wo5rf7sh2o" path="res://conversa_dona_maria.gd" id="26_5ukn6"]
 [ext_resource type="Script" uid="uid://bbx8jwynbeaht" path="res://scenes/interface_popup.gd" id="27_vdthk"]
 [ext_resource type="Shader" uid="uid://c3tju7hcpxyux" path="res://scenes/zona_1_praca.gdshader" id="28_in0jd"]
 [ext_resource type="PackedScene" uid="uid://cgjbhr7ocpsdb" path="res://scenes/ControlesMobile.tscn" id="30_e4mws"]
 [ext_resource type="PackedScene" uid="uid://bs1v1u0rbuop1" path="res://scenes/checkpoint.tscn" id="30_in0jd"]
+[ext_resource type="Script" uid="uid://eqq6u7tq31nx" path="res://scenes/gatilho_fala_player.gd" id="32_5ukn6"]
+[ext_resource type="PackedScene" uid="uid://b66yc1elf15ni" path="res://scenes/cosme.tscn" id="33_fb4ue"]
+[ext_resource type="Script" uid="uid://dr11pqb4lycd2" path="res://scenes/area_dialogo_cosme.gd" id="34_2snb8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omusq"]
 texture = ExtResource("1_jbdmw")
@@ -2944,9 +2949,6 @@ size = Vector2(1.1937561, 77.54128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1fiyt"]
 size = Vector2(40.558212, 2.29245)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mq1y0"]
-size = Vector2(18.681623, 3.9791327)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ovhvi"]
 size = Vector2(14.019211, 2.8467236)
 
@@ -2958,42 +2960,6 @@ size = Vector2(15.258942, 4.0146217)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bx8n8"]
 radius = 3.3736587
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0ngst"]
-atlas = ExtResource("25_nmfjr")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_56lgb"]
-atlas = ExtResource("25_nmfjr")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uwyk5"]
-atlas = ExtResource("25_nmfjr")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vdthk"]
-atlas = ExtResource("25_nmfjr")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_in0jd"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0ngst")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_56lgb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uwyk5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vdthk")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ls2dq"]
 shader = ExtResource("28_in0jd")
@@ -3014,7 +2980,53 @@ content_margin_top = 0.0
 content_margin_right = 2.0
 content_margin_bottom = 0.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fpeu6"]
+size = Vector2(54.485855, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mq1y0"]
+size = Vector2(7.243103, 88.86287)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ukn6"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb4ue"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2snb8"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkudb"]
+atlas = ExtResource("25_nmfjr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5h11f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ukn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb4ue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2snb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkudb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5se2m"]
+size = Vector2(53.238205, 20)
+
 [node name="Main" type="Node2D" unique_id=1618556524]
+script = ExtResource("1_ln1cn")
 
 [node name="World" type="Node2D" parent="." unique_id=923930091]
 
@@ -3119,12 +3131,6 @@ texture = ExtResource("8_omusq")
 region_enabled = true
 region_rect = Rect2(128, 888, 48, 40)
 
-[node name="Plat" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=256359570]
-position = Vector2(-382.2234, -146.66391)
-texture = ExtResource("2_8k7cf")
-region_enabled = true
-region_rect = Rect2(480, 16, 16, 8)
-
 [node name="Plat2" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=614947501]
 position = Vector2(767.82263, -86.92827)
 scale = Vector2(1.4827728, 1)
@@ -3149,12 +3155,6 @@ region_rect = Rect2(480, 16, 16, 8)
 [node name="Sprite2D4" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=2035353799]
 position = Vector2(-665.3707, -168.75305)
 scale = Vector2(1.7524529, 1)
-texture = ExtResource("2_8k7cf")
-region_enabled = true
-region_rect = Rect2(480, 16, 16, 8)
-
-[node name="Sprite2D2" type="Sprite2D" parent="TileMapLayer_Hospital" unique_id=283937435]
-position = Vector2(-366.68338, -146.66391)
 texture = ExtResource("2_8k7cf")
 region_enabled = true
 region_rect = Rect2(480, 16, 16, 8)
@@ -3270,7 +3270,7 @@ region_rect = Rect2(50, 22, 76.33193, 13.799545)
 [node name="NPC_praca" parent="." unique_id=1357461997 instance=ExtResource("12_du4es")]
 
 [node name="Player" parent="." unique_id=1242715408 instance=ExtResource("5_jbdmw")]
-position = Vector2(-436.35004, -46.04805)
+position = Vector2(117.588745, -57.859024)
 
 [node name="ObstaculoMovel" parent="." unique_id=1171508983 instance=ExtResource("16_kdskt")]
 z_index = 10
@@ -3323,11 +3323,6 @@ position = Vector2(-253.58221, -71.50807)
 shape = SubResource("RectangleShape2D_1fiyt")
 one_way_collision = true
 
-[node name="Plataforma_Menor2" type="CollisionShape2D" parent="Plataformas_Parkour" unique_id=320669115]
-position = Vector2(-228.65556, -99.23596)
-shape = SubResource("RectangleShape2D_mq1y0")
-one_way_collision = true
-
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Plataformas_Parkour" unique_id=1056484265]
 position = Vector2(456.6877, -63.29345)
 shape = SubResource("RectangleShape2D_ovhvi")
@@ -3361,14 +3356,6 @@ texture = ExtResource("19_wq40t")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AviaoPapel" unique_id=1545205964]
 position = Vector2(533.31915, -139.5104)
 shape = SubResource("CircleShape2D_bx8n8")
-
-[node name="NPC_praca2" parent="." unique_id=295448269 instance=ExtResource("12_du4es")]
-position = Vector2(-767.3636, -115.41879)
-fala_npc = "Bom dia, Gracinha. Quanto tempo! Deixa eu te contar... A pracinha da cidade é um local onde as pessoas costumam ter conversas informais, cuidado para você nao acreditar em tudo que ouve."
-
-[node name="AnimatedSprite2D" parent="NPC_praca2" index="0" unique_id=1636965722]
-sprite_frames = SubResource("SpriteFrames_in0jd")
-frame_progress = 0.0
 
 [node name="DuplaConversa" parent="." unique_id=382962714 instance=ExtResource("26_0ngst")]
 position = Vector2(242.78021, -45.579865)
@@ -3431,9 +3418,53 @@ proxima_fase = "uid://tj2w4ykhqg6h"
 
 [node name="ControlesMobile" parent="." unique_id=459570602 instance=ExtResource("30_e4mws")]
 
+[node name="GatilhoInicioRua" type="Area2D" parent="." unique_id=663629138]
+script = ExtResource("32_5ukn6")
+fala_player = "Jornalista Gracinha: Preciso reunir notícias interessantes para a edição de hoje, mas a partir de informações corretas e sem fake news... Bora pra rua!"
+velocidade_texto = 50.0
+tempo_leitura = 2.0
+offset_cabeca_player = -5.0
+
+[node name="Cosme" parent="." unique_id=624190164 instance=ExtResource("33_fb4ue")]
+position = Vector2(-137.3944, -0.5623474)
+
+[node name="AreaDialogoCosme" type="Area2D" parent="." unique_id=502544212 node_paths=PackedStringArray("cosme_npc")]
+script = ExtResource("34_2snb8")
+cosme_npc = NodePath("../Cosme")
+velocidade_texto = 35.0
+tempo_leitura = 2.5
+offset_cosme = Vector2(8, -25)
+offset_cabeca_player = -5.0
+fala_cosme = "Cosme Espalha Boato: Ih, lá vem a repórter de caderninho! Enquanto você confere, eu já postei três notícias no Plantão do Cosme. Notícia boa é notícia rápida, menina!"
+fala_player = "Jornalista Gracinha: Notícia boa é notícia certa, Cosme."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDialogoCosme" unique_id=2105254907]
+position = Vector2(-128.16647, -40.784737)
+shape = SubResource("RectangleShape2D_fpeu6")
+
+[node name="ColisaoPizzaria" type="Area2D" parent="." unique_id=750471172]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColisaoPizzaria" unique_id=1381926563]
+position = Vector2(516.1721, -75.3052)
+shape = SubResource("RectangleShape2D_mq1y0")
+
+[node name="DonaMaria" type="Area2D" parent="." unique_id=1131344992]
+script = ExtResource("26_5ukn6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="DonaMaria" unique_id=520066381]
+position = Vector2(-321.22263, -161.6756)
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_5h11f")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DonaMaria" unique_id=333801995]
+position = Vector2(-319.89554, -155.89438)
+shape = SubResource("RectangleShape2D_5se2m")
+
 [connection signal="body_entered" from="Mochila" to="Mochila" method="_on_body_entered"]
 [connection signal="body_exited" from="Mochila" to="Mochila" method="_on_body_exited"]
 [connection signal="pressed" from="InterfacePopup/JanelaObjetivo/BotaoOK" to="InterfacePopup" method="_on_botao_ok_pressed"]
 
 [editable path="ObstaculoMovel"]
-[editable path="NPC_praca2"]

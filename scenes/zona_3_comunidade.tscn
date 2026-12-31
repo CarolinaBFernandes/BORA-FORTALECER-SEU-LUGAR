@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dl1nsvqd8m46d" path="res://assets/environments/mp_city_street_tileset_pack_v1.0/mp_city_street_tileset_pack/mp_cs_background.png" id="3_q75x4"]
 [ext_resource type="Texture2D" uid="uid://dpqagarql02ae" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/street_decoration.png" id="4_pleog"]
 [ext_resource type="Texture2D" uid="uid://bprbq8v4grkfp" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/buildings.png" id="5_pleog"]
-[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/Player.tscn" id="5_xbf5f"]
+[ext_resource type="PackedScene" uid="uid://diouwe7p7cwda" path="res://scenes/player.tscn" id="5_xbf5f"]
 [ext_resource type="Texture2D" uid="uid://dindwoxlbj2in" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/shops.png" id="6_afw0h"]
 [ext_resource type="Texture2D" uid="uid://cn3mbscuh5ij5" path="res://assets/environments/city_street_2_tileset_pack_v01/city_street_2_tileset_pack_v01/tilemap_all.png" id="7_fufua"]
 [ext_resource type="Texture2D" uid="uid://dgxkvhu4w7ih0" path="res://assets/environments/mp_house_interiors_tileset_pack_v1.0/mp_house_interiors_tileset_pack/tilemap_all.png" id="8_o5xlv"]
@@ -22,9 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://prrtgtw7uh3p" path="res://assets/environments/cafe.png" id="16_2yr70"]
 [ext_resource type="Script" uid="uid://c75is30chls37" path="res://scenes/cafe_fonte_primaria.gd" id="16_7wedo"]
 [ext_resource type="Texture2D" uid="uid://bikpxeytppwmc" path="res://assets/characters/MinifolksVillagers/Outline/MiniOldWoman.png" id="17_y3y8h"]
-[ext_resource type="Script" uid="uid://b5ytu7ukm2fuu" path="res://scenes/cosme.gd" id="19_n52rj"]
+[ext_resource type="PackedScene" uid="uid://b66yc1elf15ni" path="res://scenes/cosme.tscn" id="19_f7lbn"]
 [ext_resource type="Texture2D" uid="uid://bi5lfxyfh4pao" path="res://assets/characters/MinifolksVillagers/Outline/MiniPeasant.png" id="19_y3y8h"]
-[ext_resource type="Texture2D" uid="uid://dacewavdv3ly1" path="res://assets/characters/MinifolksVillagers/NPC6.png" id="20_vb2v6"]
 [ext_resource type="Texture2D" uid="uid://c3jex0qdw71s1" path="res://assets/environments/Torre de comunicação pixel art.png" id="22_tcva5"]
 [ext_resource type="Script" uid="uid://lna2ajwrpolv" path="res://scenes/antena.gd" id="22_xcvvk"]
 [ext_resource type="PackedScene" uid="uid://cgjbhr7ocpsdb" path="res://scenes/ControlesMobile.tscn" id="24_4dvgm"]
@@ -12197,89 +12196,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yxops"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xrovq"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2jvph"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oxvbt"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_smdms"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(0, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wb7sf"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bli63"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(64, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hxuoe"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(96, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yexhw"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(128, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0uiex"]
-atlas = ExtResource("20_vb2v6")
-region = Rect2(160, 32, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_bx8n8"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yxops")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xrovq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2jvph")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oxvbt")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_smdms")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wb7sf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bli63")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hxuoe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yexhw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0uiex")
-}],
-"loop": 1,
-"name": &"walking",
-"speed": 5.0
-}]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_vb2v6"]
 atlas = ExtResource("19_y3y8h")
 region = Rect2(0, 0, 32, 32)
@@ -12558,23 +12474,13 @@ animation = &"idle"
 autoplay = "idle"
 flip_h = true
 
-[node name="Cosme" type="Node2D" parent="." unique_id=1569780365]
-script = ExtResource("19_n52rj")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Cosme" unique_id=1158388082]
-position = Vector2(10, -48)
-scale = Vector2(1.2, 1.2)
-sprite_frames = SubResource("SpriteFrames_bx8n8")
-animation = &"idle"
-autoplay = "walking"
-flip_h = true
+[node name="Cosme" parent="." unique_id=624190164 instance=ExtResource("19_f7lbn")]
 
 [node name="NPC_praca2" parent="." unique_id=1700357396 instance=ExtResource("12_2yr70")]
 position = Vector2(484, 0)
-fala_npc = "Brenda: A comunidade tem muita coisa boa, mas também tem problemas que precisam ser mostrados. Só não queremos que lembrem da gente apenas quando acontece alguma coisa ruim."
 
 [node name="AnimatedSprite2D" parent="NPC_praca2" index="0" unique_id=1636965722]
-position = Vector2(-176, -50.815)
+position = Vector2(75, 342)
 scale = Vector2(1.2, 1.337)
 sprite_frames = SubResource("SpriteFrames_kovo3")
 animation = &"new_animation"
@@ -12582,10 +12488,10 @@ autoplay = "new_animation"
 frame_progress = 0.0
 
 [node name="CollisionShape2D" parent="NPC_praca2" index="1" unique_id=811618622]
-position = Vector2(-176, -38)
+position = Vector2(40, 334)
 
 [node name="FolhaJornal" type="Sprite2D" parent="NPC_praca2" unique_id=1533628364]
-position = Vector2(-166.235, -36.07)
+position = Vector2(102.999954, 344.99997)
 scale = Vector2(0.2, 0.17040001)
 texture = ExtResource("13_xcvvk")
 script = ExtResource("14_4dvgm")

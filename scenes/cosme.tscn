@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://b66yc1elf15ni"]
+
+[ext_resource type="Script" uid="uid://b5ytu7ukm2fuu" path="res://scenes/cosme.gd" id="1_nduv3"]
+[ext_resource type="Texture2D" uid="uid://dacewavdv3ly1" path="res://assets/characters/MinifolksVillagers/NPC6.png" id="2_q7j10"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxops"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrovq"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jvph"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxvbt"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smdms"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb7sf"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bli63"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxuoe"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yexhw"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uiex"]
+atlas = ExtResource("2_q7j10")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bx8n8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxops")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrovq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jvph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxvbt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smdms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb7sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bli63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxuoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yexhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0uiex")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 5.0
+}]
+
+[node name="Cosme" type="Node2D" unique_id=624190164]
+script = ExtResource("1_nduv3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1260723082]
+position = Vector2(10, -48)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_bx8n8")
+animation = &"idle"
+autoplay = "walking"
+flip_h = true
